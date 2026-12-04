@@ -100,7 +100,7 @@ ai-schedule-reminder-main/
 ├── config.js                     # 云环境 ID、订阅模板 ID、版本、学期默认值、常用短语
 ├── project.config.json           # 开发者工具配置（含真实 AppID、云函数根目录）
 ├── sitemap.json                  # 页面索引规则
-├── LICENSE                       # MIT，版权 jhs（原样保留）
+├── LICENSE                       # MIT，版权 jhs
 ├── README.md                     # 功能、部署、已知限制、路线图
 ├── PROJECT_ANALYSIS.md           # 本文件
 │
