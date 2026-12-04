@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" role="img" aria-label="AI 质量证据：规则基线 vs 模型参与">
+<title>AI 质量证据：规则基线 vs 模型参与</title><desc>286 条语料、286 次真实模型调用，对比基线（纯规则）与线上配置</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#C9CDD4"/></marker></defs>
+<rect width="1180" height="640" fill="#FBFCFE"/>
+<text x="36" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#1F2329" text-anchor="start">AI 质量证据：模型到底带来了什么</text>
+<text x="36" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400" fill="#636A76" text-anchor="start">数据来源：evals/results/*-summary.json。286 条语料全部走真实 HTTP 到 llmapi.paratera.com，0 次调用失败。</text>
+<line x1="300" y1="98" x2="300" y2="452" stroke="#ECEDF0" stroke-width="1"/>
+<text x="300" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="middle">0%</text>
+<line x1="490" y1="98" x2="490" y2="452" stroke="#ECEDF0" stroke-width="1"/>
+<text x="490" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="middle">25%</text>
+<line x1="680" y1="98" x2="680" y2="452" stroke="#ECEDF0" stroke-width="1"/>
+<text x="680" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="middle">50%</text>
+<line x1="870" y1="98" x2="870" y2="452" stroke="#ECEDF0" stroke-width="1"/>
+<text x="870" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="middle">75%</text>
+<line x1="1060" y1="98" x2="1060" y2="452" stroke="#ECEDF0" stroke-width="1"/>
+<text x="1060" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="middle">100%</text>
+<text x="286" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="end">单轮 整条完全正确</text>
+<text x="286" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="400" fill="#636A76" text-anchor="end">n=246</text>
+<rect x="300" y="110" width="713.64" height="10" rx="3" fill="#C9CDD4" stroke="#C9CDD4" stroke-width="0"/>
+<text x="1021.64" y="119" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">93.9%</text>
+<rect x="300" y="122" width="760" height="10" rx="3" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="1068" y="133" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#2F5BD8" text-anchor="start">100.0%</text>
+<text x="286" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="end">单轮 事务精度</text>
+<text x="286" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="400" fill="#636A76" text-anchor="end">n=246</text>
+<rect x="300" y="170" width="713.64" height="10" rx="3" fill="#C9CDD4" stroke="#C9CDD4" stroke-width="0"/>
+<text x="1021.64" y="179" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">93.9%</text>
+<rect x="300" y="182" width="760" height="10" rx="3" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="1068" y="193" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#2F5BD8" text-anchor="start">100.0%</text>
+<text x="286" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="end">单轮 无行动性不硬凑</text>
+<text x="286" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="400" fill="#636A76" text-anchor="end">n=15</text>
+<rect x="300" y="230" width="1.5" height="10" rx="3" fill="#C9CDD4" stroke="#C9CDD4" stroke-width="0"/>
+<text x="309.5" y="239" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">0.0%</text>
+<rect x="300" y="242" width="760" height="10" rx="3" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="1068" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#2F5BD8" text-anchor="start">100.0%</text>
+<text x="286" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="end">多轮 整条完全正确</text>
+<text x="286" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="400" fill="#636A76" text-anchor="end">n=40</text>
+<rect x="300" y="290" width="133" height="10" rx="3" fill="#C9CDD4" stroke="#C9CDD4" stroke-width="0"/>
+<text x="441" y="299" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">17.5%</text>
+<rect x="300" y="302" width="760" height="10" rx="3" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="1068" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#2F5BD8" text-anchor="start">100.0%</text>
+<text x="286" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="end">多轮 事务召回</text>
+<text x="286" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="400" fill="#636A76" text-anchor="end">n=40</text>
+<rect x="300" y="350" width="389.88" height="10" rx="3" fill="#C9CDD4" stroke="#C9CDD4" stroke-width="0"/>
+<text x="697.88" y="359" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">51.3%</text>
+<rect x="300" y="362" width="760" height="10" rx="3" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="1068" y="373" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#2F5BD8" text-anchor="start">100.0%</text>
+<text x="286" y="426" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="end">多轮 地点正确</text>
+<text x="286" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="400" fill="#636A76" text-anchor="end">n=40</text>
+<rect x="300" y="410" width="285" height="10" rx="3" fill="#C9CDD4" stroke="#C9CDD4" stroke-width="0"/>
+<text x="593" y="419" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">37.5%</text>
+<rect x="300" y="422" width="760" height="10" rx="3" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="1068" y="433" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#2F5BD8" text-anchor="start">100.0%</text>
+<rect x="300" y="474" width="16" height="10" rx="2" fill="#C9CDD4" stroke="#C9CDD4" stroke-width="0"/>
+<text x="324" y="483" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#636A76" text-anchor="start">Baseline：完全不调用模型，走规则降级分支</text>
+<rect x="630" y="474" width="16" height="10" rx="2" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="654" y="483" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#636A76" text-anchor="start">V1：当前线上配置（真实模型参与）</text>
+<rect x="36" y="508" width="1108" height="92" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="56" y="534" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#2F5BD8" text-anchor="start">一句话结论</text>
+<text x="56" y="558" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400" fill="#1F2329" text-anchor="start">模型的价值集中在「一段话里有多件事」这个形态 —— 规则的召回只有 51.3%，模型做到 100%。</text>
+<text x="56" y="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400" fill="#1F2329" text-anchor="start">而单条待办上规则已经有 93.9%，模型只把它推到 100%。这解释了为什么这个功能值得存在。</text>
+</svg>

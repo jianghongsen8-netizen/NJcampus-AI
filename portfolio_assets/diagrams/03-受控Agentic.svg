@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620" role="img" aria-label="受控 Agentic Workflow 的边界">
+<title>受控 Agentic Workflow 的边界</title><desc>模型能做什么、不能做什么，以及每条边界由哪段代码强制</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#C9CDD4"/></marker></defs>
+<rect width="1180" height="620" fill="#FBFCFE"/>
+<text x="36" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#1F2329" text-anchor="start">受控 Agentic Workflow：边界画在哪</text>
+<text x="36" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400" fill="#636A76" text-anchor="start">这张图回答评审最常问的问题 ——「凭什么说它不会乱来」。每一条边界都有强制它的代码位置。</text>
+<rect x="36" y="96" width="540" height="250" rx="10" fill="#E3F3E8" stroke="#1E7A3C" stroke-width="1"/>
+<text x="56" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#1E7A3C" text-anchor="start">模型负责（语义层）</text>
+<rect x="56" y="152" width="500" height="38" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="70" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="start">语义理解</text>
+<text x="190" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">把口语化的一段话切成 N 件独立的事</text>
+<rect x="56" y="198" width="500" height="38" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="70" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="start">字段抽取</text>
+<text x="190" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">识别每一件是什么事 / 什么时候 / 在哪</text>
+<rect x="56" y="244" width="500" height="38" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="70" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="start">事务匹配建议</text>
+<text x="190" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">判断这条和已有待办像不像同一件</text>
+<rect x="56" y="290" width="500" height="38" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="70" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="start">操作建议</text>
+<text x="190" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">建议新建、更新还是需要用户澄清</text>
+<rect x="604" y="96" width="540" height="250" rx="10" fill="#FCEAEA" stroke="#C62828" stroke-width="1"/>
+<text x="624" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#C62828" text-anchor="start">模型绝不负责（确定性层）</text>
+<rect x="624" y="152" width="500" height="38" rx="10" fill="#FFFFFF" stroke="#C62828" stroke-width="1"/>
+<text x="638" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#C62828" text-anchor="start">执行数据库操作</text>
+<text x="758" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">模型永远拿不到 db 句柄；产物只是 JSON</text>
+<rect x="624" y="198" width="500" height="38" rx="10" fill="#FFFFFF" stroke="#C62828" stroke-width="1"/>
+<text x="638" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#C62828" text-anchor="start">时间计算</text>
+<text x="758" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">相对日期由 resolveDateByRules 重算，不信模型算的</text>
+<rect x="624" y="244" width="500" height="38" rx="10" fill="#FFFFFF" stroke="#C62828" stroke-width="1"/>
+<text x="638" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#C62828" text-anchor="start">权限与校验</text>
+<text x="758" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">写入前校验 confirmed=true，模型无法绕过</text>
+<rect x="624" y="290" width="500" height="38" rx="10" fill="#FFFFFF" stroke="#C62828" stroke-width="1"/>
+<text x="638" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#C62828" text-anchor="start">提醒调度</text>
+<text x="758" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">由 deadlineReminder 定时触发器驱动</text>
+<rect x="36" y="368" width="1108" height="220" rx="10" fill="#FFFFFF" stroke="#2F5BD8" stroke-width="1"/>
+<text x="56" y="396" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#2F5BD8" text-anchor="start">四条边界分别由什么强制（可核对到文件）</text>
+<rect x="56" y="414" width="1068" height="36" rx="10" fill="#F1F3F6" stroke="#ECEDF0" stroke-width="1"/>
+<text x="70" y="437" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E7A3C" text-anchor="start">✓</text>
+<text x="92" y="437" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">模型只能调用一个受约束的工具</text>
+<text x="392" y="437" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="400" fill="#2F5BD8" text-anchor="start">utils/nlTodo.js  toolSchema()</text>
+<text x="692" y="437" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">action 是枚举、date 必须是 YYYY-MM-DD，非法值直接被 schema 拒掉</text>
+<rect x="56" y="456" width="1068" height="36" rx="10" fill="#F1F3F6" stroke="#ECEDF0" stroke-width="1"/>
+<text x="70" y="479" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E7A3C" text-anchor="start">✓</text>
+<text x="92" y="479" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">模型算的日期不作数</text>
+<text x="392" y="479" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="400" fill="#2F5BD8" text-anchor="start">utils/nlTodo.js  resolveDateByRules()</text>
+<text x="692" y="479" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">把模型给的 date 丢掉重算；消融配置 v2 专门验证这件事</text>
+<rect x="56" y="498" width="1068" height="36" rx="10" fill="#F1F3F6" stroke="#ECEDF0" stroke-width="1"/>
+<text x="70" y="521" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E7A3C" text-anchor="start">✓</text>
+<text x="92" y="521" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">没有用户确认不许落库</text>
+<text x="392" y="521" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="400" fill="#2F5BD8" text-anchor="start">services/store.js  applyPlans()</text>
+<text x="692" y="521" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">逐条校验 confirmed === true；测试里有 3 条回归断言钉住</text>
+<rect x="56" y="540" width="1068" height="36" rx="10" fill="#F1F3F6" stroke="#ECEDF0" stroke-width="1"/>
+<text x="70" y="563" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E7A3C" text-anchor="start">✓</text>
+<text x="92" y="563" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">模型崩了必须有兜底</text>
+<text x="392" y="563" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="400" fill="#2F5BD8" text-anchor="start">utils/aiParse.js  降级分支</text>
+<text x="692" y="563" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">无 tool_calls / 超时 / 配额用尽 → 走纯规则路径，source 标 'rule'</text>
+</svg>

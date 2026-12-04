@@ -1,0 +1,345 @@
+<view class="page">
+  <!-- 加载失败必须与"没有数据"区分开：读失败时 store 返回空数组，
+       若不区分，页面就会把"云环境/网络故障"显示成"这里没有内容"，
+       用户会据此以为提醒一切正常而错过 DDL，且页面上没有任何重试入口。
+       所以失败时整页替换为带"重试"的提示，而不是继续渲染空态卡片。 -->
+  <block wx:if="{{loadFailed}}">
+    <view class="card error-state">
+      <view class="error-title">数据加载失败</view>
+      <view class="error-hint">请检查网络后重试。在恢复正常前，这里的内容可能不完整。</view>
+      <button class="btn btn-primary error-btn" bindtap="refresh" loading="{{loading}}">重试</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="week-bar card">
+      <view class="week-nav" bindtap="prevWeek">‹</view>
+      <view class="week-info">
+        <view class="week-num">第 {{week}} 周</view>
+        <view class="week-range">{{weekRangeText}}</view>
+      </view>
+      <view class="week-nav" bindtap="nextWeek">›</view>
+    </view>
+
+    <view class="weekday-head">
+      <view class="head-corner"></view>
+      <view class="head-cell" wx:for="{{weekdayCells}}" wx:key="date">
+        <view class="head-label {{item.isToday ? 'head-today' : ''}}">{{item.label}}</view>
+        <view class="head-day {{item.isToday ? 'head-today' : ''}}">{{item.day}}</view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="grid-scroll">
+      <view class="grid-bg">
+        <view class="grid-label" wx:for="{{sections}}" wx:key="index" style="grid-row: {{index + 1}} / {{index + 2}}; grid-column: 1;">{{index + 1}}</view>
+        <view class="grid-line" wx:for="{{lineCells}}" wx:key="index" style="grid-row: {{item.row}} / {{item.row + 1}}; grid-column: {{item.col + 1}};"></view>
+        <view class="course-block" wx:for="{{blocks}}" wx:key="_id" style="grid-row: {{item.rowStart}} / {{item.rowEnd}}; grid-column: {{item.col + 1}}; background: {{item.color}};" bindtap="onCourseTap" data-index="{{index}}">
+          <view class="block-name">{{item.name}}</view>
+          <view class="block-loc">{{item.location}}</view>
+        </view>
+      </view>
+
+      <!-- 空课表原本只是一张 52vh 的空白网格：新用户分不清"课表是空的"还是
+           "没加载出来"，也不知道下一步能做什么。这里把结论和两种添加入口写出来。 -->
+      <view class="grid-empty" wx:if="{{!blocks.length}}">
+        <view>还没有课程</view>
+        <view class="grid-empty-hint">点下方「＋ 添加课程」，或用「📷 截图识别」拍一张课程表截图</view>
+      </view>
+    </scroll-view>
+
+    <view class="page-actions">
+      <button class="btn btn-primary" bindtap="onAddCourse">＋ 添加课程</button>
+      <button class="btn btn-ghost" bindtap="openImport">批量导入</button>
+    </view>
+
+    <!-- 一课一档入口。课表按"时段"画格子，但用户想的是"我这学期有哪几门课"：
+         高数在周二、周四各一行，课表里是两块，实际却是一门课。
+         档案把时段聚合回"一门课"，也是变更影响分析的基础。 -->
+    <view class="page-actions">
+      <button class="btn btn-ghost" bindtap="openProfiles">
+        课程档案（{{profiles.length}} 门）
+      </button>
+    </view>
+
+    <view class="ocr-actions">
+      <button class="btn btn-primary" bindtap="openOcr">📷 截图识别（腾讯云 OCR）</button>
+      <!-- 文案改了：原来写"无需开通 OCR"，但这条路走多模态模型看整张图，
+           需要约 4.5 秒，而微信云开发个人版把云函数限死在 3 秒 —— 必然超时。
+           宣称"无需开通"却用不了，比直接说清代价更糟：用户会反复重试一个
+           不可能成功的操作。所以如实标出它需要标准版。 -->
+      <button class="btn btn-ghost ocr-actions-2nd" bindtap="openAiCourses">
+        ✦ AI 识别课表（需云开发标准版）
+      </button>
+    </view>
+
+    <!-- 课程档案（一课一档）：把时段聚合回"一门课" -->
+    <view class="overlay" wx:if="{{showProfiles}}" bindtap="closeProfiles">
+      <view class="modal modal-wide" catchtap="noop">
+        <view class="modal-title">课程档案</view>
+        <view class="profile-hint">课表按时间格排列，这里按「一门课」汇总。共 {{profiles.length}} 门，每周 {{totalWeekHours}} 课时。</view>
+        <scroll-view scroll-y class="profile-scroll">
+          <view class="profile-card" wx:for="{{profiles}}" wx:key="name">
+            <view class="profile-head">
+              <view class="profile-name">{{item.name}}</view>
+              <view class="profile-count">每周 {{item.weeklyCount}} 次</view>
+            </view>
+            <view class="profile-line">{{item.summary}}</view>
+            <view class="profile-line" wx:if="{{item.teachers.length}}">教师：{{item.teachers}}</view>
+            <view class="profile-line" wx:if="{{item.locations.length}}">地点：{{item.locations}}</view>
+            <view class="profile-line" wx:if="{{item.depTotal}}">
+              关联事务 {{item.depTotal}} 条<block wx:if="{{item.depSuspect}}">（{{item.depSuspect}} 条待确认）</block>
+            </view>
+            <view class="profile-warn" wx:if="{{item.missing.length}}">信息待补全：{{item.missingText}}</view>
+            <view class="profile-warn" wx:if="{{item.conflicts.length}}">⚠ 本课有 {{item.conflicts.length}} 处时间重叠（可能重复录入）</view>
+          </view>
+        </scroll-view>
+        <view class="modal-actions">
+          <button class="btn btn-primary" bindtap="closeProfiles">关闭</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 课程改名影响确认。改名会让旧待办里记的课名对不上课表，
+         这里在写库**之前**把影响摊开给用户看，并让他决定要不要一起改。 -->
+    <view class="overlay" wx:if="{{renameImpact}}" bindtap="onRelinkCancel">
+      <view class="modal" catchtap="noop">
+        <view class="modal-title">这次修改会影响已关联的事务</view>
+        <view class="impact-summary">{{renameImpact.summary}}</view>
+        <view class="impact-changes">
+          <view class="impact-change" wx:for="{{renameImpact.changes}}" wx:key="field">
+            {{item.label}}：{{item.from}} → {{item.to}}
+          </view>
+        </view>
+        <scroll-view scroll-y class="impact-scroll">
+          <view class="impact-item" wx:for="{{renameImpact.affected}}" wx:key="id">
+            <view class="impact-head">
+              <view class="impact-title">{{item.title || '（无标题）'}}</view>
+              <view class="impact-kind">{{item.kindLabel}}</view>
+            </view>
+            <view class="impact-advice">{{item.advice}}</view>
+          </view>
+        </scroll-view>
+        <view class="impact-note">只会同步「关联课程」这一个字段，日期、时间、地点不会被改动。</view>
+        <view class="modal-actions">
+          <button class="btn btn-ghost" bindtap="onRelinkCancel">返回修改</button>
+          <button class="btn btn-ghost" bindtap="onRelinkSkip" disabled="{{relinking}}">
+            只改课程（{{renameImpact.counts.total}} 条不动）
+          </button>
+          <button class="btn btn-primary" bindtap="onRelinkConfirm" disabled="{{relinking}}">
+            {{relinking ? '同步中…' : '一并更新 ' + renameImpact.plan.targetCount + ' 条'}}
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 课程详情 -->
+    <view class="overlay" wx:if="{{detail}}" bindtap="closeDetail">
+      <view class="modal" catchtap="noop">
+        <view class="modal-title">{{detail.name}}</view>
+        <view class="detail-row">时间：{{detail.dayLabel}} {{detail.timeText}}</view>
+        <view class="detail-row">周次：{{detail.weeksText}}</view>
+        <view class="detail-row">地点：{{detail.location}}</view>
+        <view class="detail-row">教师：{{detail.teacher}}</view>
+        <view class="modal-actions">
+          <button class="btn btn-ghost" bindtap="onEditCourse">编辑</button>
+          <button class="btn btn-primary" bindtap="closeDetail">关闭</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 添加 / 编辑课程 -->
+    <view class="overlay" wx:if="{{showForm}}">
+      <view class="modal">
+        <view class="modal-title">{{isEdit ? '编辑课程' : '添加课程'}}</view>
+        <view class="form-row">
+          <text class="form-label">课程名</text>
+          <input class="input" placeholder="如：高等数学" value="{{form.name}}" data-field="name" bindinput="onFormInput" />
+        </view>
+        <view class="form-row form-grid-3">
+          <view>
+            <text class="form-label">星期</text>
+            <picker mode="selector" range="{{dayOptions}}" value="{{form.day - 1}}" bindchange="onDayChange">
+              <view class="picker-value">{{form.dayLabel}}</view>
+            </picker>
+          </view>
+          <view>
+            <text class="form-label">开始节</text>
+            <picker mode="selector" range="{{sectionOptions}}" value="{{form.startSection - 1}}" bindchange="onStartChange">
+              <view class="picker-value">{{form.startSection}} 节</view>
+            </picker>
+          </view>
+          <view>
+            <text class="form-label">结束节</text>
+            <picker mode="selector" range="{{sectionOptions}}" value="{{form.endSection - 1}}" bindchange="onEndChange">
+              <view class="picker-value">{{form.endSection}} 节</view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row form-grid-2">
+          <view>
+            <text class="form-label">周次</text>
+            <input class="input" placeholder="如 1-16 或 1-16,18" value="{{form.weeksText}}" data-field="weeksText" bindinput="onFormInput" />
+          </view>
+          <view>
+            <text class="form-label">单双周</text>
+            <picker mode="selector" range="{{oddEvenOptions}}" value="{{form.oddEven}}" bindchange="onOddEvenChange">
+              <view class="picker-value">{{form.oddEvenLabel}}</view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <text class="form-label">地点</text>
+          <input class="input" placeholder="如：教一101" value="{{form.location}}" data-field="location" bindinput="onFormInput" />
+        </view>
+        <view class="form-row">
+          <text class="form-label">教师</text>
+          <input class="input" placeholder="选填" value="{{form.teacher}}" data-field="teacher" bindinput="onFormInput" />
+        </view>
+        <view class="form-row">
+          <text class="form-label">颜色</text>
+          <view class="color-row">
+            <view class="color-dot {{form.colorIndex === index ? 'color-active' : ''}}" wx:for="{{colors}}" wx:key="*this" style="background: {{item}};" data-index="{{index}}" bindtap="onColorTap"></view>
+          </view>
+        </view>
+        <view class="modal-actions">
+          <button class="btn btn-ghost" bindtap="closeForm">取消</button>
+          <button class="btn btn-primary" bindtap="saveForm" disabled="{{saving}}">{{saving ? '保存中…' : '保存'}}</button>
+        </view>
+        <button wx:if="{{isEdit}}" class="btn btn-danger delete-btn" bindtap="onDeleteCourse">删除该课程</button>
+      </view>
+    </view>
+
+    <!-- 批量导入 -->
+    <view class="overlay" wx:if="{{showImport}}">
+      <view class="modal">
+        <view class="modal-title">批量导入课程</view>
+        <view class="import-help">
+          1. 点击"复制模板"，粘贴到 Excel 填写后另存为 CSV；<br/>
+          2. 或把模板格式直接粘贴到下方输入框；<br/>
+          3. 表头固定：课程名,星期,开始节次,结束节次,周次,单双周,地点,教师<br/>
+          4. 星期填 1-7 或 周一~周日；一门课一周多次用"、"分隔，如 周二、周四<br/>
+          5. 周次如 "1-16"，单双周填"全部"即不分单双周
+        </view>
+        <textarea class="import-area" placeholder="粘贴模板内容…" value="{{importText}}" bindinput="onImportInput" />
+        <view class="modal-actions">
+          <button class="btn btn-ghost" bindtap="copyTemplate">复制模板</button>
+          <button class="btn btn-primary" bindtap="doImport" disabled="{{importing}}">{{importing ? '导入中…' : '导入'}}</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 截图识别结果 -->
+    <view class="overlay" wx:if="{{showOcr}}">
+      <view class="modal">
+        <view class="modal-title">识别结果（{{ocrCandidates.length}} 门课）</view>
+        <view class="ocr-tip">已按星期表头和节次网格生成候选，请核对并修正后导入；周次统一使用下方默认值</view>
+        <image wx:if="{{ocrImage}}" class="ocr-image" src="{{ocrImage}}" mode="aspectFit"></image>
+        <scroll-view scroll-y class="ocr-list">
+          <view class="ocr-item" wx:for="{{ocrCandidates}}" wx:key="index">
+            <view class="ocr-item-main">
+              <input class="input ocr-name" value="{{item.name}}" data-index="{{index}}" bindinput="onOcrInput" />
+              <view class="ocr-pickers">
+                <picker mode="selector" range="{{dayOptions}}" value="{{item.day - 1}}" data-index="{{index}}" bindchange="onOcrDayChange">
+                  <view class="picker-value">{{item.dayLabel}}</view>
+                </picker>
+                <picker mode="selector" range="{{sectionOptions}}" value="{{item.startSection - 1}}" data-index="{{index}}" bindchange="onOcrStartChange">
+                  <view class="picker-value">{{item.startSection}}节起</view>
+                </picker>
+                <picker mode="selector" range="{{sectionOptions}}" value="{{item.endSection - 1}}" data-index="{{index}}" bindchange="onOcrEndChange">
+                  <view class="picker-value">{{item.endSection}}节止</view>
+                </picker>
+              </view>
+            </view>
+            <view class="ocr-del" catchtap="onOcrRemove" data-index="{{index}}">删除</view>
+          </view>
+        </scroll-view>
+        <view class="form-row">
+          <text class="form-label">默认周次（应用到所有课程）</text>
+          <input class="input" value="{{ocrWeeks}}" bindinput="onOcrWeeksInput" placeholder="如 1-16" />
+        </view>
+        <view class="modal-actions">
+          <button class="btn btn-ghost" bindtap="closeOcr">取消</button>
+          <button class="btn btn-primary" bindtap="confirmOcr">导入 {{ocrCandidates.length}} 门课</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI 多模态课表识别结果：与上面腾讯云 OCR 路线并存。
+         每条课程的 6 个字段都可直接改，改完再导入。 -->
+    <view class="overlay" wx:if="{{showAiCourses}}">
+      <view class="modal ai-course-modal">
+        <view class="modal-title">AI 识别结果（{{aiCourses.length}} 门课）</view>
+        <view class="ai-course-tip">
+          请核对后再导入。识别不到的内容会留空而不会猜测，标红的字段需要你补全。
+        </view>
+
+        <view class="ai-course-warn" wx:if="{{aiCourseDuplicates}}">
+          其中 {{aiCourseDuplicates}} 门与已有课程重复，导入前请确认是否要去掉
+        </view>
+        <view class="ai-course-warn" wx:if="{{aiCourseMissing}}">
+          {{aiCourseMissing}} 门课缺少部分信息（已标红）
+        </view>
+        <view class="ai-course-note" wx:for="{{aiCourseNotes}}" wx:key="*this">{{item}}</view>
+
+        <scroll-view scroll-y class="ai-course-list">
+          <view class="ai-course-item {{item.duplicate ? 'dup' : ''}}" wx:for="{{aiCourses}}" wx:key="idx">
+            <view class="ai-course-head">
+              <input class="input ai-course-name {{item.missing.indexOf('name') >= 0 ? 'lack' : ''}}"
+                value="{{item.name}}" data-index="{{index}}" bindinput="onAiCourseName"
+                placeholder="课程名" />
+              <view class="ai-course-del" catchtap="onAiCourseRemove" data-index="{{index}}">删除</view>
+            </view>
+
+            <view class="ai-course-row">
+              <picker mode="selector" range="{{dayOptions}}" value="{{item.day - 1}}"
+                data-index="{{index}}" bindchange="onAiCourseDay">
+                <view class="picker-value {{item.missing.indexOf('dayOfWeek') >= 0 ? 'lack' : ''}}">
+                  {{item.dayLabel || '选星期'}}
+                </view>
+              </picker>
+              <picker mode="selector" range="{{sectionOptions}}" value="{{item.startSection - 1}}"
+                data-index="{{index}}" bindchange="onAiCourseStart">
+                <view class="picker-value {{item.missing.indexOf('startSection') >= 0 ? 'lack' : ''}}">
+                  {{item.startSection ? item.startSection + '节起' : '起始节'}}
+                </view>
+              </picker>
+              <picker mode="selector" range="{{sectionOptions}}" value="{{item.endSection - 1}}"
+                data-index="{{index}}" bindchange="onAiCourseEnd">
+                <view class="picker-value">{{item.endSection ? item.endSection + '节止' : '结束节'}}</view>
+              </picker>
+            </view>
+
+            <view class="ai-course-row">
+              <input class="input {{item.missing.indexOf('weeks') >= 0 ? 'lack' : ''}}"
+                value="{{item.weeksText}}" data-index="{{index}}" bindinput="onAiCourseWeeks"
+                placeholder="周次，如 1-16" />
+              <input class="input" value="{{item.location}}" data-index="{{index}}"
+                bindinput="onAiCourseLocation" placeholder="地点" />
+              <input class="input" value="{{item.teacher}}" data-index="{{index}}"
+                bindinput="onAiCourseTeacher" placeholder="教师" />
+            </view>
+
+            <view class="ai-course-note-line" wx:for="{{item.notes}}" wx:for-item="n" wx:key="*this">{{n}}</view>
+          </view>
+
+          <view class="empty" wx:if="{{!aiCourses.length}}">这张图里没找到课程</view>
+        </scroll-view>
+
+        <!-- 被丢弃的条目要说出来，不能让用户以为课表就这些课 -->
+        <view class="ai-course-reject" wx:if="{{aiCourseRejected.length}}">
+          <text class="ai-course-reject-title">{{aiCourseRejected.length}} 条无法解析：</text>
+          <view wx:for="{{aiCourseRejected}}" wx:key="index">
+            {{item.preview || '（内容为空）'}} —— {{item.errors}}
+          </view>
+        </view>
+
+        <view class="modal-actions">
+          <button class="btn btn-ghost" bindtap="closeAiCourses">取消</button>
+          <button class="btn btn-primary" bindtap="confirmAiCourses" disabled="{{aiCourseLoading || !aiCourses.length}}">
+            导入 {{aiCourses.length}} 门课
+          </button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

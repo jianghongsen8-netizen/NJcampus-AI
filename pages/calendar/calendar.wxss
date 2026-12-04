@@ -1,0 +1,138 @@
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.cal-nav {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: var(--primary);
+}
+
+.cal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.cal-week {
+  display: flex;
+  margin-bottom: 8rpx;
+}
+
+.cal-week-cell {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+.cal-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cal-cell {
+  width: 14.2857%;
+  height: 84rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-day {
+  font-size: 28rpx;
+}
+
+.cell-today .cal-day {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.cell-selected {
+  background: var(--primary-light);
+  border-radius: 14rpx;
+}
+
+.cal-dots {
+  display: flex;
+  margin-top: 4rpx;
+  height: 8rpx;
+}
+
+.cal-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  margin-right: 4rpx;
+}
+
+.ddl-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.ddl-row:last-child {
+  border-bottom: none;
+}
+
+.ddl-check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--text-3);
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+.ddl-check.on {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.ddl-body {
+  flex: 1;
+}
+
+.ddl-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.ddl-done {
+  text-decoration: line-through;
+  color: var(--text-2);
+}
+
+.ddl-meta {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.ddl-del {
+  font-size: 24rpx;
+  color: var(--danger);
+  padding: 8rpx 0 8rpx 20rpx;
+}
+
+.form-tip {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 12rpx;
+  line-height: 1.6;
+}

@@ -1,0 +1,100 @@
+<view class="page">
+  <!-- 加载失败必须与"没有数据"区分开：读失败时 store 返回空数组，
+       若不区分，页面就会把"云环境/网络故障"显示成"这里没有内容"，
+       用户会据此以为提醒一切正常而错过 DDL，且页面上没有任何重试入口。
+       所以失败时整页替换为带"重试"的提示，而不是继续渲染空态卡片。 -->
+  <block wx:if="{{loadFailed}}">
+    <view class="card error-state">
+      <view class="error-title">数据加载失败</view>
+      <view class="error-hint">请检查网络后重试。在恢复正常前，这里的内容可能不完整。</view>
+      <button class="btn btn-primary error-btn" bindtap="refresh" loading="{{loading}}">重试</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card cal-card">
+      <view class="cal-head">
+        <view class="cal-nav" bindtap="prevMonth">‹</view>
+        <view class="cal-title">{{monthLabel}}</view>
+        <view class="cal-nav" bindtap="nextMonth">›</view>
+      </view>
+      <view class="cal-week">
+        <view class="cal-week-cell" wx:for="{{weekdayHead}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="cal-grid">
+        <!-- `wx:if` 必须放在外层：`cells` 里首尾补位的空格子是 null（见 utils/date.js）。
+             原来只有内部内容被 wx:if 包住，外层的 bindtap 和 data-date 对空格子照样生效，
+             点一下空白处就会把 selectedDate 设成 undefined —— 标题变成" 的 DDL（0）"、
+             下方列表凭空清空，用户以为数据丢了。现在空格子根本不渲染，点不到。 -->
+        <view class="cal-cell {{item.isToday ? 'cell-today' : ''}} {{item.isSelected ? 'cell-selected' : ''}}" wx:for="{{cells}}" wx:key="index" wx:if="{{item}}" data-date="{{item.date}}" bindtap="onSelectDay">
+          <view class="cal-day">{{item.day}}</view>
+          <view class="cal-dots">
+            <view class="cal-dot" wx:for="{{item.dots}}" wx:key="*this"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-title">{{selectedDate}} 的 DDL（{{deadlines.length}}）</view>
+    <view class="card" wx:if="{{deadlines.length}}">
+      <view class="ddl-row" wx:for="{{deadlines}}" wx:key="_id">
+        <view class="ddl-check {{item.completed ? 'on' : ''}}" bindtap="onToggle" data-id="{{item._id}}" data-completed="{{!item.completed}}">{{item.completed ? '✓' : ''}}</view>
+        <view class="ddl-body" bindtap="onEdit" data-id="{{item._id}}">
+          <view class="ddl-title {{item.completed ? 'ddl-done' : ''}}">{{item.title}}</view>
+          <view class="ddl-meta">{{item.dueTime || '全天'}} · 提醒：{{item.remindLabel || '无'}}</view>
+          <view class="ddl-meta" wx:if="{{item.note}}">{{item.note}}</view>
+        </view>
+        <view class="tag {{item.overdue ? 'tag-danger' : ''}}">{{item.daysLabel}}</view>
+        <view class="ddl-del" catchtap="onDelete" data-id="{{item._id}}">删除</view>
+      </view>
+    </view>
+    <view class="card empty" wx:else>这一天没有 DDL</view>
+
+    <view class="fab" bindtap="openAdd">＋</view>
+
+    <view class="overlay" wx:if="{{showForm}}">
+      <view class="modal">
+        <view class="modal-title">{{isEdit ? '编辑 DDL' : '新建 DDL'}}</view>
+        <view class="form-row">
+          <text class="form-label">标题</text>
+          <input class="input" placeholder="如：提交实验报告" value="{{form.title}}" data-field="title" bindinput="onFormInput" />
+        </view>
+        <view class="form-row form-grid-2">
+          <view>
+            <text class="form-label">截止日期</text>
+            <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+              <view class="picker-value">{{form.date}}</view>
+            </picker>
+          </view>
+          <view>
+            <text class="form-label">截止时间（可选）</text>
+            <picker mode="time" value="{{form.time}}" bindchange="onTimeChange">
+              <view class="picker-value">{{form.time || '23:59'}}</view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <text class="form-label">备注（可选）</text>
+          <input class="input" placeholder="补充说明" value="{{form.note}}" data-field="note" bindinput="onFormInput" />
+        </view>
+        <view class="form-row">
+          <text class="form-label">地点（可选）</text>
+          <input class="input" placeholder="如：实验楼 B203" value="{{form.place}}" data-field="place" bindinput="onFormInput" />
+        </view>
+        <view class="form-row">
+          <text class="form-label">提醒方式（可多选）</text>
+          <view class="checkbox-line" wx:for="{{remindOptions}}" wx:key="key" bindtap="onRemindTap" data-key="{{item.key}}">
+            <view class="checkbox {{form.remindMap[item.key] ? 'on' : ''}}">{{form.remindMap[item.key] ? '✓' : ''}}</view>
+            <text>{{item.label}}</text>
+          </view>
+          <view class="form-tip">提醒通过微信订阅消息发送，需在小程序后台配置模板 ID</view>
+        </view>
+        <view class="modal-actions">
+          <button class="btn btn-ghost" bindtap="closeForm">取消</button>
+          <button class="btn btn-primary" bindtap="saveDeadline" disabled="{{saving}}">{{saving ? '保存中…' : '保存'}}</button>
+        </view>
+        <button wx:if="{{isEdit}}" class="btn btn-danger delete-btn" bindtap="onDelete" data-id="{{form.id}}">删除该 DDL</button>
+      </view>
+    </view>
+  </block>
+</view>

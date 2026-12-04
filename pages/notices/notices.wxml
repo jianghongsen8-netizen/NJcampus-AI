@@ -1,0 +1,46 @@
+<view class="page">
+  <block wx:if="{{loadFailed}}">
+    <view class="card error-state">
+      <view class="error-title">数据加载失败</view>
+      <view class="error-hint">请检查网络后重试。在恢复正常前，这里可能不完整。</view>
+      <button class="btn btn-primary error-btn" bindtap="refresh" loading="{{loading}}">重试</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card summary">
+      <view class="summary-main">
+        <view class="summary-num">{{pendingCount}}</view>
+        <view class="summary-label">条待核对</view>
+      </view>
+      <view class="summary-tip">这里记录你上传过的每一条通知（粘贴的文字或截图）。解析结果需要你核对后才会变成待办。</view>
+    </view>
+
+    <view class="filter-row">
+      <view class="chip {{onlyPending ? 'chip-primary' : ''}}" bindtap="onTogglePending">
+        {{onlyPending ? '只看待核对' : '全部通知'}}
+      </view>
+      <view class="chip" bindtap="onGoTodos">去待办页上传</view>
+    </view>
+
+    <view class="card" wx:if="{{notices.length}}">
+      <block wx:for="{{notices}}" wx:key="_id">
+        <view class="notice-row" wx:if="{{!onlyPending || (item.tone === 'todo') || (item.tone === 'danger')}}" data-id="{{item._id}}" bindtap="onOpen">
+          <view class="notice-body">
+            <view class="notice-top">
+              <view class="notice-src">{{item.sourceType === 'image' ? '截图' : '文字'}}</view>
+              <view class="notice-time">{{item.timeLabel}}</view>
+            </view>
+            <view class="notice-text">{{item.previewText}}</view>
+            <view class="notice-hint">{{item.hint}}</view>
+          </view>
+          <view class="tag tag-{{item.tone}}">{{item.statusLabel}}</view>
+        </view>
+      </block>
+    </view>
+    <view class="card empty" wx:else>
+      <view>还没有上传过通知</view>
+      <view class="empty-cta" bindtap="onGoTodos">去待办页上传一条 →</view>
+    </view>
+  </block>
+</view>

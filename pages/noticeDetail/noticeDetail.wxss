@@ -1,0 +1,126 @@
+.detail-head {
+  display: flex;
+  align-items: center;
+}
+
+.detail-time {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+.detail-hint {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.detail-src {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+/* 原文要能完整看到换行，所以用 pre-wrap；
+   但过长时限制高度并提供滚动，避免一屏放不下 */
+.detail-raw {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 600rpx;
+  overflow-y: auto;
+}
+
+.detail-btn {
+  margin-top: 20rpx;
+}
+
+.detail-kv {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.detail-k {
+  font-size: 26rpx;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.detail-v {
+  font-size: 26rpx;
+  color: var(--text);
+  margin-left: 24rpx;
+  text-align: right;
+  flex: 1;
+}
+
+.detail-note {
+  margin-top: 12rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--line);
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.detail-actions {
+  margin-top: 32rpx;
+}
+
+.detail-actions .btn {
+  margin-bottom: 20rpx;
+}
+
+.tag-todo {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.tag-danger {
+  color: var(--danger);
+  background: var(--danger-light);
+}
+
+.tag-done {
+  color: var(--success);
+  background: var(--success-light);
+}
+
+.tag-muted {
+  color: var(--text-2);
+  background: var(--bg);
+}
+
+/* 失败态与空态视觉上必须明显不同，否则用户仍会当成"没有数据" */
+.error-state {
+  text-align: center;
+  padding: 56rpx 32rpx;
+}
+
+.error-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.error-hint {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.error-btn {
+  margin: 32rpx auto 0;
+  width: 320rpx;
+}
+
+.empty-cta {
+  margin-top: 16rpx;
+  color: var(--primary);
+  font-size: 26rpx;
+}

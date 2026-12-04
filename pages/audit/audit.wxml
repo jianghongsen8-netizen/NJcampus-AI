@@ -1,0 +1,74 @@
+<view class="page">
+  <view class="card error-state" wx:if="{{loadFailed}}">
+    <view class="error-title">记录加载失败</view>
+    <view class="error-hint">网络或云环境异常。下面显示的不是完整记录，请不要据此判断"没有改动"。</view>
+    <button class="btn btn-primary error-btn" bindtap="refresh" loading="{{loading}}">重试</button>
+  </view>
+
+  <block wx:if="{{mode === 'log'}}">
+    <view class="audit-head card">
+      <view class="audit-total">{{total}} 条待办被 AI 改动过</view>
+      <view class="audit-sub" wx:if="{{undoable}}">其中 {{undoable}} 条可以撤销最近一次改动</view>
+      <view class="audit-sub" wx:else>目前没有可撤销的改动</view>
+    </view>
+
+    <view class="audit-list" wx:if="{{changeLog.length}}">
+      <view class="audit-row card" wx:for="{{changeLog}}" wx:key="todoId"
+            data-id="{{item.todoId}}" bindtap="openDetail">
+        <view class="audit-row-head">
+          <view class="audit-title">{{item.title}}</view>
+          <view class="audit-tag audit-tag-{{item.tone}}">{{item.actionLabel}}</view>
+        </view>
+        <view class="audit-change">{{item.changeText}}</view>
+        <view class="audit-evidence" wx:if="{{item.evidenceShort}}">依据：{{item.evidenceShort}}</view>
+        <view class="audit-foot">
+          <view class="audit-time">{{item.timeLabel}}</view>
+          <view class="audit-steps">共 {{item.stepCount}} 次改动</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空态要说清"是真的没有"，并给出下一步 -->
+    <view class="card empty" wx:elif="{{!loading}}">
+      <view>还没有 AI 改动记录</view>
+      <view class="empty-hint">用「AI 记录」记一条待办之后，这里会留下每一步改动和依据。</view>
+      <view class="empty-cta" bindtap="goTodos">去记一条待办 →</view>
+    </view>
+  </block>
+
+  <block wx:if="{{mode === 'detail'}}">
+    <view class="detail-head card">
+      <view class="detail-back" bindtap="backToLog">‹ 返回</view>
+      <view class="detail-name">{{detailTitle}}</view>
+    </view>
+
+    <view class="tl" wx:if="{{timeline.events.length}}">
+      <view class="tl-item" wx:for="{{timeline.events}}" wx:key="id">
+        <view class="tl-rail">
+          <view class="tl-dot tl-dot-{{item.tone}}"></view>
+          <view class="tl-line"></view>
+        </view>
+        <view class="tl-body card">
+          <view class="tl-head">
+            <view class="tl-action">{{item.actionLabel}}</view>
+            <view class="tl-time">{{item.timeLabel}}</view>
+          </view>
+          <view class="tl-change">{{item.changeText}}</view>
+          <view class="tl-fields" wx:if="{{item.changes.length}}">
+            <view class="tl-field" wx:for="{{item.changes}}" wx:for-item="ch" wx:key="field">
+              <view class="tl-field-label">{{ch.label}}</view>
+              <view class="tl-field-from">{{ch.from}}</view>
+              <view class="tl-field-arrow">→</view>
+              <view class="tl-field-to">{{ch.to}}</view>
+            </view>
+          </view>
+          <view class="tl-evidence" wx:if="{{item.evidence}}">依据原文：{{item.evidence}}</view>
+          <view class="tl-undo" wx:if="{{item.undoable}}" data-index="{{item.index}}" bindtap="onUndo">
+            撤销这一步
+          </view>
+          <view class="tl-noundo" wx:else>{{item.undoReason}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

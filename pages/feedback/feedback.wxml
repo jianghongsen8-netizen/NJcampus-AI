@@ -1,0 +1,85 @@
+<view class="page">
+  <block wx:if="{{!done}}">
+    <view class="card intro">
+      <view class="intro-title">哪里不对？</view>
+      <view class="intro-hint">你的反馈会用来改进识别效果。选完分类就能提交，也可以多说两句。</view>
+    </view>
+
+    <view class="section-title">出问题的环节</view>
+    <view class="card">
+      <view class="opt" wx:for="{{scenes}}" wx:key="key"
+            data-key="{{item.key}}" bindtap="onSceneTap">
+        <view class="opt-radio {{scene === item.key ? 'on' : ''}}">{{scene === item.key ? '✓' : ''}}</view>
+        <view class="opt-body">
+          <view class="opt-label">{{item.label}}</view>
+          <view class="opt-hint">{{item.hint}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-title">问题类型</view>
+    <view class="card">
+      <view class="opt" wx:for="{{issues}}" wx:key="key"
+            data-key="{{item.key}}" bindtap="onIssueTap">
+        <view class="opt-radio {{issue === item.key ? 'on' : ''}}">{{issue === item.key ? '✓' : ''}}</view>
+        <view class="opt-body">
+          <view class="opt-label">{{item.label}}</view>
+          <view class="opt-hint">{{item.hint}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 这一栏决定反馈能不能变成可断言的评测用例，所以放在显眼位置
+         并明确写出它的用途，而不是藏在折叠区里 -->
+    <view class="section-title">正确的结果应该是什么</view>
+    <view class="card">
+      <textarea class="ta" value="{{userExpect}}" bindinput="onExpectInput"
+                placeholder="例如：地点应该是「实验楼 B203」"
+                maxlength="200" auto-height></textarea>
+      <view class="ta-note">填了这一栏，这条反馈就能直接变成一条回归用例。</view>
+    </view>
+
+    <view class="section-title">补充说明（可选）</view>
+    <view class="card">
+      <textarea class="ta" value="{{text}}" bindinput="onTextInput"
+                placeholder="还有什么想说的？" maxlength="200" auto-height></textarea>
+    </view>
+
+    <view class="card ai-snapshot" wx:if="{{aiResult}}">
+      <view class="snap-title">AI 当时给出的结果</view>
+      <view class="snap-body">{{aiResult}}</view>
+    </view>
+
+    <view class="actions">
+      <button class="btn btn-primary" bindtap="submit" disabled="{{submitting}}">
+        {{submitting ? '提交中…' : '提交反馈'}}
+      </button>
+      <button class="btn btn-ghost" bindtap="goAudit">看看 AI 改过什么</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card done">
+      <view class="done-icon">✓</view>
+      <view class="done-title">{{savedLocally ? '已保存在本机' : '已收到，谢谢'}}</view>
+      <view class="done-hint" wx:if="{{savedLocally}}">
+        网络或云环境暂时不可用，这条反馈已存到本机，不会丢。
+      </view>
+      <view class="done-hint" wx:else>我们会用它改进识别效果。</view>
+      <button class="btn btn-ghost done-btn" bindtap="again">再反馈一条</button>
+    </view>
+  </block>
+
+  <!-- 已有反馈的汇总：让用户看到自己的反馈累计成了什么，
+       也让"AI 最常错在哪"这件事有据可依 -->
+  <view class="card summary" wx:if="{{summary && summary.total}}">
+    <view class="summary-title">已累计 {{summary.total}} 条反馈</view>
+    <view class="summary-top" wx:if="{{summary.topIssue}}">
+      最常见的问题：{{summary.topIssue.label}}（{{summary.topIssue.count}} 条）
+    </view>
+    <view class="summary-row" wx:for="{{summary.byIssue}}" wx:key="key">
+      <view class="summary-label">{{item.label}}</view>
+      <view class="summary-count">{{item.count}}</view>
+    </view>
+  </view>
+</view>

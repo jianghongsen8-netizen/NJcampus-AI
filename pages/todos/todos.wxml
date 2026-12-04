@@ -1,0 +1,190 @@
+<view class="page">
+  <!-- 加载失败必须与"没有数据"区分开：读失败时 store 返回空数组，
+       若不区分，页面就会把"云环境/网络故障"显示成"这里没有内容"，
+       用户会据此以为提醒一切正常而错过 DDL，且页面上没有任何重试入口。
+       所以失败时整页替换为带"重试"的提示，而不是继续渲染空态卡片。 -->
+  <block wx:if="{{loadFailed}}">
+    <view class="card error-state">
+      <view class="error-title">数据加载失败</view>
+      <view class="error-hint">请检查网络后重试。在恢复正常前，这里的内容可能不完整。</view>
+      <button class="btn btn-primary error-btn" bindtap="refresh" loading="{{loading}}">重试</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="date-bar card">
+      <view class="date-nav" bindtap="prevDay">‹</view>
+      <view class="date-info">
+        <view class="date-main">{{selectedDate}}</view>
+        <view class="date-sub">{{dateLabel}}</view>
+      </view>
+      <view class="date-nav" bindtap="nextDay">›</view>
+    </view>
+
+    <view class="chip-row">
+      <view class="chip" bindtap="goToday">今天</view>
+      <view class="chip" bindtap="goTomorrow">明天</view>
+      <view class="chip chip-primary" bindtap="openForm">＋ 新建</view>
+    </view>
+
+    <!-- 自然语言添加：识别后填入下方同一个表单，由用户确认保存 -->
+    <view class="ai-box card">
+      <view class="ai-head" bindtap="toggleAi" wx:if="{{!aiOpen}}">
+        <text class="ai-title">✦ 一句话添加</text>
+        <text class="ai-hint">例：明天下午3点交实验报告</text>
+      </view>
+      <block wx:if="{{aiOpen}}">
+        <view class="ai-head">
+          <text class="ai-title">✦ 一句话添加</text>
+          <view class="ai-tabs">
+            <text class="ai-tab {{aiMode === 'text' ? 'on' : ''}}" data-mode="text" bindtap="onAiModeTap">✎ 文字</text>
+            <text class="ai-tab {{aiMode === 'image' ? 'on' : ''}}" data-mode="image" bindtap="onAiModeTap">🖼 图片</text>
+          </view>
+          <text class="ai-close" catchtap="toggleAi">收起</text>
+        </view>
+
+        <block wx:if="{{aiMode === 'text'}}">
+          <textarea class="ai-input" value="{{aiText}}" bindinput="onAiInput" maxlength="100"
+            placeholder="说说要做什么，例如：下周三上午开组会" auto-height />
+          <view class="ai-examples">
+            <text class="ai-example" wx:for="{{aiExamples}}" wx:key="*this" data-text="{{item}}" bindtap="onAiExampleTap">{{item}}</text>
+          </view>
+          <view class="ai-actions">
+            <button class="btn btn-ghost btn-sm" bindtap="onAiClear" disabled="{{!aiText}}">清空</button>
+            <button class="btn btn-ghost btn-sm" bindtap="onAiParse" disabled="{{aiLoading || !aiText}}">
+              {{aiLoading ? '识别中…' : '单条填写'}}
+            </button>
+            <button class="btn btn-primary btn-sm" bindtap="onTxParse" disabled="{{txLoading || !aiText}}">
+              {{txLoading ? '识别中…' : '识别全部'}}
+            </button>
+          </view>
+        </block>
+
+        <block wx:else>
+          <view class="ai-img-pick" wx:if="{{!aiImagePath}}" bindtap="onAiPickImage">
+            <text class="ai-img-icon">＋</text>
+            <text class="ai-img-text">拍照或从相册选图</text>
+            <text class="ai-img-hint">群消息、通知截图都能识别</text>
+          </view>
+          <view class="ai-img-preview" wx:else>
+            <image class="ai-img-thumb" src="{{aiImagePath}}" mode="aspectFit" />
+            <text class="ai-img-change" bindtap="onAiPickImage">重新选择</text>
+          </view>
+          <view class="ai-actions">
+            <button class="btn btn-ghost btn-sm" bindtap="onAiClearImage" disabled="{{!aiImagePath}}">移除</button>
+            <button class="btn btn-ghost btn-sm" bindtap="onAiParse" disabled="{{aiLoading || !aiImagePath}}">
+              {{aiLoading ? '识别中…' : '单条填写'}}
+            </button>
+            <button class="btn btn-primary btn-sm" bindtap="onTxParse" disabled="{{txLoading || !aiImagePath}}">
+              {{txLoading ? '识别中…' : '识别全部'}}
+            </button>
+          </view>
+        </block>
+      </block>
+    </view>
+
+    <!-- 识别结果：已执行的操作 + 撤销入口 -->
+    <view class="card tx-done" wx:if="{{txHistory.length}}">
+      <view class="tx-done-title">刚刚的改动</view>
+      <view class="tx-done-row" wx:for="{{txHistory}}" wx:key="id">
+        <view class="tx-done-body">
+          <text class="tx-done-title-text">{{item.snapshot.title}}</text>
+          <text class="tx-done-act">{{item.actionLabel}}</text>
+        </view>
+        <view class="tx-undo" data-id="{{item.id}}" bindtap="onTxUndo">撤销</view>
+      </view>
+    </view>
+
+    <!-- 纠错入口放在"看得到结果"的地方。放到设置页里的话，
+         用户发现问题的那一刻不会专门去翻，反馈量会接近于零。
+         原文和抽出的结果会被一起带过去，用户不用凭记忆描述。 -->
+    <view class="tx-feedback" bindtap="onTxFeedback">
+      <text class="tx-feedback-text">识别得不对？点这里纠错</text>
+    </view>
+
+    <view class="section-title">进行中（{{activeTodos.length}}）</view>
+    <view class="card" wx:if="{{activeTodos.length}}">
+      <view class="todo-row" wx:for="{{activeTodos}}" wx:key="_id" bindtap="onToggle" data-id="{{item._id}}" data-completed="true">
+        <view class="todo-check"></view>
+        <view class="todo-body">
+          <view class="todo-text">{{item.content}}</view>
+          <view class="todo-meta">
+            <text wx:if="{{item.provenance}}" class="todo-src todo-src-{{item.provenance.tone}}">{{item.provenance.text}}</text>
+            <text>{{item.time || '全天'}}</text>
+          </view>
+        </view>
+        <view class="todo-del" catchtap="onDelete" data-id="{{item._id}}">删除</view>
+      </view>
+    </view>
+    <view class="card empty" wx:else>这一天没有进行中的待办</view>
+
+    <view class="section-title" wx:if="{{doneTodos.length}}">已完成（{{doneTodos.length}}）</view>
+    <view class="card" wx:if="{{doneTodos.length}}">
+      <view class="todo-row todo-done" wx:for="{{doneTodos}}" wx:key="_id" bindtap="onToggle" data-id="{{item._id}}" data-completed="false">
+        <view class="todo-check on">✓</view>
+        <view class="todo-body">
+          <view class="todo-text">{{item.content}}</view>
+          <view class="todo-meta">{{item.time || '全天'}}</view>
+        </view>
+        <view class="todo-del" catchtap="onDelete" data-id="{{item._id}}">删除</view>
+      </view>
+    </view>
+
+    <view class="fab" bindtap="openForm">＋</view>
+
+    <!-- AI 多事务解析预览：把识别到的事项、与历史任务的匹配结果、
+         字段差异、原始证据、以及最终动作一次性摊开给用户确认。
+         未勾选的一律不写库。 -->
+    <!-- 确认面板已抽成组件（components/txPanel）。
+         页面持有状态，组件只渲染并把用户操作抛回来。
+         这样首页与待办页共用同一份 UI，不会再出现两个"长得像但行为不同"的面板。 -->
+    <tx-panel
+      open="{{txOpen}}"
+      views="{{txViews}}"
+      summary="{{txSummary}}"
+      degraded="{{txDegraded}}"
+      loading="{{txLoading}}"
+      bind:close="onTxClose"
+      bind:toggle="onTxToggle"
+      bind:toggall="onTxToggleAll"
+      bind:submit="onTxSubmit" />
+
+    <view class="overlay" wx:if="{{showForm}}">
+      <view class="modal">
+        <view class="modal-title">添加待办</view>
+        <view class="form-row">
+          <text class="form-label">内容</text>
+          <input class="input" placeholder="今天要做什么？" value="{{form.content}}" bindinput="onContentInput" focus="{{form.focus}}" />
+        </view>
+        <view class="form-row">
+          <text class="form-label">常用短语（点击填入）</text>
+          <view class="quick-phrases">
+            <view class="quick-phrase" wx:for="{{quickPhrases}}" wx:key="*this" data-phrase="{{item}}" bindtap="onQuickPhraseTap">{{item}}</view>
+          </view>
+        </view>
+        <view class="form-row form-grid-2">
+          <view>
+            <text class="form-label">日期</text>
+            <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+              <view class="picker-value">{{form.date}}</view>
+            </picker>
+          </view>
+          <view>
+            <text class="form-label">时间（可选）</text>
+            <picker mode="time" value="{{form.time}}" bindchange="onTimeChange">
+              <view class="picker-value">{{form.time || '不指定'}}</view>
+            </picker>
+          </view>
+        </view>
+        <view class="form-row">
+          <text class="form-label">地点（可选）</text>
+          <input class="input" placeholder="如：A101 / 图书馆" value="{{form.place}}" bindinput="onPlaceInput" />
+        </view>
+        <view class="modal-actions">
+          <button class="btn btn-ghost" bindtap="closeForm">取消</button>
+          <button class="btn btn-primary" bindtap="saveTodo" disabled="{{saving}}">{{saving ? '保存中…' : '保存'}}</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

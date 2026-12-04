@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" role="img" aria-label="七阶段交付与当前状态">
+<title>七阶段交付与当前状态</title><desc>每个阶段的交付物与验证等级</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#C9CDD4"/></marker></defs>
+<rect width="1180" height="700" fill="#FBFCFE"/>
+<text x="36" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#1F2329" text-anchor="start">七阶段交付：做完了什么、还差什么</text>
+<text x="36" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400" fill="#636A76" text-anchor="start">等级标注沿用验收报告的口径：A 真实云/真机实测 · B 自动化验证 · C 仅代码审阅 · D 未验证</text>
+<rect x="36" y="104" width="1108" height="52" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="56" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#2F5BD8" text-anchor="start">一</text>
+<rect x="80" y="118" width="4" height="24" rx="2" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="100" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1F2329" text-anchor="start">代码审查 / 缺陷修复 / 安全检查</text>
+<text x="100" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">4 份只读审计 · 静态检查工具 · 首页加载缺陷修复</text>
+<rect x="1085" y="119" width="22" height="22" rx="11" fill="#FFFFFF" stroke="#2F5BD8" stroke-width="1"/>
+<text x="1096" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#2F5BD8" text-anchor="middle">B</text>
+<rect x="36" y="166" width="1108" height="52" rx="10" fill="#E3F3E8" stroke="#1E7A3C" stroke-width="1"/>
+<text x="56" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#1E7A3C" text-anchor="start">二</text>
+<rect x="80" y="180" width="4" height="24" rx="2" fill="#1E7A3C" stroke="#1E7A3C" stroke-width="0"/>
+<text x="100" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1F2329" text-anchor="start">通知待核对中心 + 一课一档</text>
+<text x="100" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">utils/notice.js · 2 个页面 · 完整流程在真实云上跑通过</text>
+<rect x="1085" y="181" width="22" height="22" rx="11" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="1096" y="197" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="middle">A</text>
+<rect x="36" y="228" width="1108" height="52" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="56" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#2F5BD8" text-anchor="start">三</text>
+<rect x="80" y="242" width="4" height="24" rx="2" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="100" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1F2329" text-anchor="start">课程变更影响分析 + 事务依赖</text>
+<text x="100" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">utils/courseDeps.js · 影响面计算 · 埋点已接</text>
+<rect x="1085" y="243" width="22" height="22" rx="11" fill="#FFFFFF" stroke="#2F5BD8" stroke-width="1"/>
+<text x="1096" y="259" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#2F5BD8" text-anchor="middle">B</text>
+<rect x="36" y="290" width="1108" height="52" rx="10" fill="#E3F3E8" stroke="#1E7A3C" stroke-width="1"/>
+<text x="56" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#1E7A3C" text-anchor="start">四</text>
+<rect x="80" y="304" width="4" height="24" rx="2" fill="#1E7A3C" stroke="#1E7A3C" stroke-width="0"/>
+<text x="100" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1F2329" text-anchor="start">操作追溯 / 风险预警 / 用户反馈</text>
+<text x="100" y="332" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">真实云上建→改→撤销→读回全部核对通过</text>
+<rect x="1085" y="305" width="22" height="22" rx="11" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="1096" y="321" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="middle">A</text>
+<rect x="36" y="352" width="1108" height="52" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="56" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#2F5BD8" text-anchor="start">五</text>
+<rect x="80" y="366" width="4" height="24" rx="2" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="100" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1F2329" text-anchor="start">核心页面视觉优化</text>
+<text x="100" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">设计令牌 · 对比度全部达标 · 0 处硬编码 px</text>
+<rect x="1085" y="367" width="22" height="22" rx="11" fill="#FFFFFF" stroke="#2F5BD8" stroke-width="1"/>
+<text x="1096" y="383" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#2F5BD8" text-anchor="middle">B</text>
+<rect x="36" y="414" width="1108" height="52" rx="10" fill="#E3F3E8" stroke="#1E7A3C" stroke-width="1"/>
+<text x="56" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#1E7A3C" text-anchor="start">六</text>
+<rect x="80" y="428" width="4" height="24" rx="2" fill="#1E7A3C" stroke="#1E7A3C" stroke-width="0"/>
+<text x="100" y="438" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1F2329" text-anchor="start">数据埋点 / AI 评测 / 测试</text>
+<text x="100" y="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">24 事件 · 286 条语料评测 · 1722 条断言</text>
+<rect x="1085" y="429" width="22" height="22" rx="11" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="1096" y="445" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="middle">A</text>
+<rect x="36" y="476" width="1108" height="52" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="56" y="508" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="700" fill="#2F5BD8" text-anchor="start">七</text>
+<rect x="80" y="490" width="4" height="24" rx="2" fill="#2F5BD8" stroke="#2F5BD8" stroke-width="0"/>
+<text x="100" y="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1F2329" text-anchor="start">发布验收 + 作品集素材</text>
+<text x="100" y="518" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">验收报告 + 6 张图 + 能力矩阵 + 演示脚本</text>
+<rect x="1085" y="491" width="22" height="22" rx="11" fill="#FFFFFF" stroke="#2F5BD8" stroke-width="1"/>
+<text x="1096" y="507" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#2F5BD8" text-anchor="middle">B</text>
+<rect x="36" y="546" width="1108" height="96" rx="10" fill="#FCEAEA" stroke="#C62828" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="56" y="572" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#C62828" text-anchor="start">仍然阻塞发布的 4 项（全部是「必须有人拿手机和账号操作」的事，自动化替代不了）</text>
+<text x="56" y="596" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">· 8 个集合里 3 个云端不存在（notices / feedback / track）</text>
+<text x="602" y="596" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">· 线上 7/7 个云函数都是旧代码（已实测）</text>
+<text x="56" y="618" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">· 真机验收 0 证据</text>
+<text x="602" y="618" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="400" fill="#1F2329" text-anchor="start">· 订阅模板配额为 0</text>
+</svg>

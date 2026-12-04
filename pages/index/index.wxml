@@ -1,0 +1,120 @@
+<view class="page">
+  <!-- 加载失败必须与"没有数据"区分开。
+       读失败时 store 返回空数组，若不区分，页面会把云环境/网络故障显示成
+       "今天没有课，可以自由安排时间"——用户会据此认为一切正常而错过 DDL。
+       所以失败时**整页替换**为一个带重试的提示，而不是继续渲染空态卡片。 -->
+  <block wx:if="{{loadFailed}}">
+    <view class="card error-state">
+      <view class="error-title">数据加载失败</view>
+      <view class="error-hint">请检查网络后重试。在恢复正常前，这里的课程与待办可能不完整。</view>
+      <button class="btn btn-primary error-btn" bindtap="refresh" loading="{{loading}}">重试</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="hero card">
+      <view class="hero-date">{{dateText}}</view>
+      <view class="hero-title">{{greeting}}，{{userName || '同学'}}</view>
+      <view class="hero-sub">第 {{currentWeek}} 周 · 今日 {{todayCourses.length}} 节课 · {{todayTodos.length}} 项待办</view>
+    </view>
+
+    <!-- 待核对通知的入口。只在有待核对时才出现，避免平时占位置。
+         没有这个入口的话，"上传过但没核对完"的通知就没有出口。 -->
+    <view class="card pending-card" wx:if="{{pendingNotices > 0}}" bindtap="goNotices">
+      <view class="pending-dot">{{pendingNotices}}</view>
+      <view class="pending-body">
+        <view class="pending-title">有 {{pendingNotices}} 条通知待核对</view>
+        <view class="pending-hint">点开确认，核对后才会变成待办</view>
+      </view>
+      <view class="pending-arrow">›</view>
+    </view>
+
+    <!-- 风险预警（阶段四 P1）。只显示 high 档：过期未做、上课时间撞车这类
+         "现在不动手就会出事"的事。中低档不放首页，否则首页会变成告警墙，
+         用户很快学会全部忽略，连真正要紧的那条也一起忽略。 -->
+    <view class="card risk-card" wx:if="{{risks.length}}">
+      <view class="risk-head">
+        <view class="risk-dot">{{riskHigh}}</view>
+        <view class="risk-title">有 {{riskHigh}} 件事需要现在处理</view>
+      </view>
+      <view class="risk-row" wx:for="{{risks}}" wx:key="code"
+            data-code="{{item.code}}" bindtap="onRiskTap">
+        <view class="risk-name">{{item.title}}</view>
+        <view class="risk-reason">{{item.reason}}</view>
+      </view>
+    </view>
+
+    <view class="section-title">今日课程</view>    <view class="card" wx:if="{{todayCourses.length}}">
+      <view class="course-row" wx:for="{{todayCourses}}" wx:key="_id" bindtap="goSchedule">
+        <view class="course-time">
+          <view class="course-sections">{{item.startSection}}–{{item.endSection}}</view>
+          <view class="course-days">节</view>
+        </view>
+        <view class="course-info">
+          <view class="course-name">{{item.name}}</view>
+          <view class="course-meta">{{item.location || '未填地点'}}{{item.teacher ? ' · ' + item.teacher : ''}}</view>
+        </view>
+        <view class="course-color" style="background: {{item.color}}"></view>
+      </view>
+    </view>
+    <!-- 空态不能只给结论，要给下一步可点的动作 -->
+    <view class="card empty" wx:else bindtap="goSchedule">
+      <view>今天没有课，可以自由安排时间</view>
+      <view class="empty-cta">去添加课程 →</view>
+    </view>
+
+    <view class="section-title">今日待办</view>
+    <view class="card" wx:if="{{todayTodos.length}}">
+      <view class="todo-row {{item.completed ? 'todo-done' : ''}}" wx:for="{{todayTodos}}" wx:key="_id" bindtap="onToggleTodo" data-id="{{item._id}}" data-completed="{{!item.completed}}">
+        <view class="todo-check {{item.completed ? 'on' : ''}}">{{item.completed ? '✓' : ''}}</view>
+        <view class="todo-body">
+          <view class="todo-text">{{item.content}}</view>
+          <view class="todo-meta">{{item.time || '全天'}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="card empty" wx:else>今天还没有待办，在下方记一条吧</view>
+
+    <view class="section-title">近期 DDL</view>
+    <view class="card" wx:if="{{soonDeadlines.length}}">
+      <view class="ddl-row" wx:for="{{soonDeadlines}}" wx:key="_id" bindtap="goCalendar">
+        <view class="ddl-body">
+          <view class="ddl-title">{{item.title}}</view>
+          <view class="ddl-meta">{{item.dueDate}} {{item.dueTime || ''}}</view>
+        </view>
+        <view class="tag {{item.overdue ? 'tag-danger' : ''}}">{{item.daysLabel}}</view>
+      </view>
+    </view>
+    <!-- 这一处原来只写了"去日历页添加一个吧"但卡片不可点，用户被指路却点不动 -->
+    <view class="card empty" wx:else bindtap="goCalendar">
+      <view>暂无 DDL</view>
+      <view class="empty-cta">去添加 →</view>
+    </view>
+
+    <!-- 输入区：一句话走 AI 理解 + 确认面板；也能直接发图识别。
+         两条路放在同一个入口里，用户不用先想"我该去哪个页面"。
+         两者最终都走同一个 tx-panel 确认，**不直接落库** —— 理由见 onQuickParse。 -->
+    <view class="quick-bar card">
+      <view class="quick-img-btn {{aiLoading ? 'busy' : ''}}" bindtap="onQuickImage">
+        <text>{{aiLoading ? '…' : '🖼'}}</text>
+      </view>
+      <!-- placeholder 用具体例子而不是功能描述：输入框宽度有限，
+           "说一句话，AI 帮你安排"会被截成"说一句话，AI 帮"，
+           反而看不出该写什么。举个真实例子比解释功能更有用。 -->
+      <input class="quick-input input" placeholder="例：明天3点交作业" value="{{quickText}}" bindinput="onQuickInput" confirm-type="done" bindconfirm="onQuickParse" />
+      <button class="btn btn-primary quick-btn" bindtap="onQuickParse">{{aiLoading ? '…' : '添加'}}</button>
+    </view>
+
+    <!-- AI 识别结果确认面板。与待办页共用同一个组件，避免两份相似 UI 各自演化。 -->
+    <tx-panel
+      open="{{txOpen}}"
+      views="{{txViews}}"
+      summary="{{txSummary}}"
+      degraded="{{txDegraded}}"
+      loading="{{txLoading}}"
+      bind:close="onTxClose"
+      bind:toggle="onTxToggle"
+      bind:toggall="onTxToggleAll"
+      bind:submit="onTxSubmit" />
+  </block>
+</view>

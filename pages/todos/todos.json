@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "tx-panel": "/components/txPanel/txPanel"
+  },
+  "navigationBarTitleText": "待办"
+}

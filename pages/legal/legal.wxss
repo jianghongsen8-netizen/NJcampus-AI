@@ -1,0 +1,13 @@
+.doc-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+}
+
+.doc-text {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+}

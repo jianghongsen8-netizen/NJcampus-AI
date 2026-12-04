@@ -1,0 +1,342 @@
+/* hero 用主色渐变。两个端点都实测过与白字的对比度：
+   起点 5.82、终点 5.34。原来终点用的是浅蓝 #7AA1FF，只有 4.04 ——
+   落在渐变右侧的文字（问候语、副标题）对比度不够。
+   注意 .hero-date 用了 opacity 0.85，等效对比度会再降一点，
+   所以这里留的余量是必要的。 */
+.hero {
+  background: linear-gradient(135deg, var(--primary), #3A63D6);
+  color: #FFFFFF;
+}
+
+/* 注意 opacity 会把对比度一起压低：白字叠在渐变最暗处（#3A63D6）
+   上时，0.85 的等效对比度只有 4.35，掉到 AA 以下；0.92 是 4.80。
+   所以这里用 0.92 而不是更"含蓄"的 0.85 —— 弱化层级不能以读不清为代价。 */
+.hero-date {
+  font-size: 24rpx;
+  opacity: 0.92;
+}
+
+.hero-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin: 10rpx 0 8rpx;
+}
+
+/* 同样受 opacity 影响。实测叠在渐变最暗处（#3A63D6）上：
+   0.90 是 4.64、0.92 是 4.80。这条副标题字更小（24rpx），
+   小字比大字更难辨认，所以取余量更大的 0.92。 */
+.hero-sub {
+  font-size: 24rpx;
+  opacity: 0.92;
+}
+
+.course-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+  position: relative;
+}
+
+.course-row:last-child {
+  border-bottom: none;
+}
+
+.course-time {
+  width: 110rpx;
+  text-align: center;
+}
+
+.course-sections {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.course-days {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.course-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.course-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.course-meta {
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.course-color {
+  width: 10rpx;
+  height: 64rpx;
+  border-radius: 6rpx;
+}
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.todo-row:last-child {
+  border-bottom: none;
+}
+
+.todo-check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--text-3);
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+.todo-check.on {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.todo-body {
+  flex: 1;
+}
+
+.todo-text {
+  font-size: 30rpx;
+}
+
+.todo-done .todo-text {
+  color: var(--text-2);
+  text-decoration: line-through;
+}
+
+.todo-meta {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.ddl-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.ddl-row:last-child {
+  border-bottom: none;
+}
+
+.ddl-body {
+  flex: 1;
+}
+
+.ddl-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.ddl-meta {
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.quick-bar {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  /* 比默认的 24rpx 窄一档：这一行要同时装下图片按钮、输入框和"添加"，
+     屏幕窄的时候 24rpx 会让 placeholder 被截成半句话。 */
+  left: 16rpx;
+  right: 16rpx;
+  bottom: 24rpx;
+  margin: 0;
+}
+
+.quick-input {
+  flex: 1;
+  /* 输入框是这一行里唯一该被压的对象，但也不能压到 placeholder 被截断：
+     "例：明天3点交作业" 要能完整显示，否则用户看不出这里能写什么。
+     所以内边距和左右间距都比默认紧一档，把宽度让给它。 */
+  padding: 16rpx 14rpx;
+  min-width: 0;
+}
+
+/* 图片入口：和输入框同一行，避免"添加待办"和"识别图片"看起来像两件事。
+   尺寸对齐按钮高度，让三个元素在视觉上是一条。 */
+.quick-img-btn {
+  flex-shrink: 0;
+  width: 72rpx;
+  height: 72rpx;
+  margin-right: 8rpx;
+  border-radius: 50%;
+  background: var(--line, #e8e8e8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+}
+
+/* 识别中：降透明度表示"正在忙"，同时按钮的点击已被 onQuickImage 挡住重入 */
+.quick-img-btn.busy {
+  opacity: 0.5;
+}
+
+.quick-btn {
+  /* 微信原生 button 自带宽度样式，优先级高于页面类选择器 —— 实测
+     `padding: 0 18rpx`、`width: fit-content`、`flex: 0 0 auto` 全都不起作用，
+     按钮始终是 220px，把输入框挤得 placeholder 只剩半句话。
+     所以这里必须用 !important 才能压过基础样式。
+     120rpx = 60px：两个字约 28px + 左右各 16px，比 44px 最小点击区宽裕。 */
+  flex: 0 0 auto;
+  width: 120rpx !important;
+  margin-left: 10rpx;
+  padding: 0;
+  min-width: 0;
+}
+
+/* 空态里的"下一步"入口。原来空态只给结论不给动作，
+   其中"暂无 DDL，去日历页添加一个吧"甚至不可点，用户被指路却点不动。 */
+.empty-cta {
+  margin-top: 16rpx;
+  color: var(--primary);
+  font-size: 26rpx;
+}
+
+/* 加载失败态。与空态**视觉上必须明显不同**，
+   否则用户仍会把它当成"没有数据"。 */
+.error-state {
+  text-align: center;
+  padding: 56rpx 32rpx;
+}
+
+.error-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.error-hint {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.error-btn {
+  margin: 32rpx auto 0;
+  width: 320rpx;
+}
+
+/* 待核对通知入口。要显眼但不喧宾夺主——它是"待办事项"，
+   不是装饰，所以用主色点缀而不是整块主色背景。 */
+.pending-card {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- 风险预警（阶段四 P1） ---------- */
+
+/* 左边一条红边：让"这是警告"在第一眼就成立，而不是要读完标题才知道 */
+.risk-card {
+  border-left: 8rpx solid var(--danger);
+}
+
+.risk-head {
+  display: flex;
+  align-items: center;
+}
+
+.risk-dot {
+  flex-shrink: 0;
+  min-width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  border-radius: 22rpx;
+  background: var(--danger);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+  padding: 0 12rpx;
+  margin-right: 16rpx;
+  box-sizing: border-box;
+}
+
+.risk-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.risk-row {
+  padding: 14rpx 0;
+  border-top: 1rpx solid var(--line);
+}
+
+.risk-name {
+  font-size: 27rpx;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* 原因必须显示出来。只说"有过期任务"用户不知道该先做哪个，
+   看到"已过期 3 天"才知道严重程度。 */
+.risk-reason {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  line-height: 1.55;
+  color: var(--danger);
+}
+
+.pending-dot {
+  flex-shrink: 0;
+  min-width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 28rpx;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  padding: 0 12rpx;
+}
+
+.pending-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.pending-title {
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.pending-hint {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.pending-arrow {
+  flex-shrink: 0;
+  font-size: 40rpx;
+  color: var(--text-2);
+  line-height: 1;
+}

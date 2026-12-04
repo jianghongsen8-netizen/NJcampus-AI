@@ -1,0 +1,108 @@
+.summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-main {
+  display: flex;
+  align-items: baseline;
+}
+
+.summary-num {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.summary-label {
+  margin-left: 12rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+
+.summary-tip {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx 8rpx;
+}
+
+.notice-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.notice-row:last-child {
+  border-bottom: none;
+}
+
+.notice-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notice-top {
+  display: flex;
+  align-items: center;
+}
+
+.notice-src {
+  font-size: 22rpx;
+  color: var(--text-2);
+  background: var(--bg);
+  border-radius: 6rpx;
+  padding: 2rpx 10rpx;
+}
+
+.notice-time {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.notice-text {
+  margin-top: 10rpx;
+  font-size: 28rpx;
+  color: var(--text);
+  /* 原文可能很长，最多两行，避免把列表撑散 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.notice-hint {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+/* 状态标签的视觉分类：待处理 / 失败 / 已完成 / 无待办 */
+.tag-todo {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.tag-danger {
+  color: var(--danger);
+  background: var(--danger-light);
+}
+
+.tag-done {
+  color: var(--success);
+  background: var(--success-light);
+}
+
+.tag-muted {
+  color: var(--text-2);
+  background: var(--bg);
+}

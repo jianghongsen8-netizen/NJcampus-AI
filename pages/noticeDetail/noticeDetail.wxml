@@ -1,0 +1,61 @@
+<view class="page">
+  <block wx:if="{{loadFailed}}">
+    <view class="card error-state">
+      <view class="error-title">数据加载失败</view>
+      <view class="error-hint">请检查网络后重试。</view>
+      <button class="btn btn-primary error-btn" bindtap="refresh" loading="{{loading}}">重试</button>
+    </view>
+  </block>
+
+  <view class="card empty" wx:elif="{{notFound}}">
+    <view>找不到这条通知</view>
+    <view class="empty-cta" bindtap="onGoTodos">去待办页看看 →</view>
+  </view>
+
+  <block wx:elif="{{notice}}">
+    <view class="card">
+      <view class="detail-head">
+        <view class="tag tag-{{tone}}">{{statusLabel}}</view>
+        <view class="detail-time">{{timeLabel}}</view>
+      </view>
+      <view class="detail-hint">{{hint}}</view>
+    </view>
+
+    <view class="section-title">你上传的内容</view>
+    <view class="card">
+      <view class="detail-src">来源：{{notice.sourceType === 'image' ? '截图' : '文字'}}</view>
+      <view class="detail-raw" wx:if="{{notice.sourceType === 'text'}}">{{notice.rawText || '（空内容）'}}</view>
+      <block wx:else>
+        <view class="detail-raw">这张截图没有长期保存的副本，只记录了它的处理状态。</view>
+        <button class="btn btn-ghost detail-btn" bindtap="onPreviewImage">尝试查看截图</button>
+      </block>
+    </view>
+
+    <view class="section-title">处理结果</view>
+    <view class="card">
+      <view class="detail-kv">
+        <view class="detail-k">抽到待办</view>
+        <view class="detail-v">{{notice.txCount || 0}} 条</view>
+      </view>
+      <view class="detail-kv">
+        <view class="detail-k">已确认落库</view>
+        <view class="detail-v">{{notice.appliedCount || 0}} 条</view>
+      </view>
+      <view class="detail-kv" wx:if="{{notice.statusReason}}">
+        <view class="detail-k">说明</view>
+        <view class="detail-v">{{notice.statusReason}}</view>
+      </view>
+      <view class="detail-note">
+        待办的写入必须由你逐条核对确认。这里显示的只是这条通知的处理进度，
+        它本身不会改动任何待办。
+      </view>
+    </view>
+
+    <view class="detail-actions">
+      <button class="btn btn-primary" wx:if="{{canRetry}}" bindtap="onRetry">重新解析</button>
+      <button class="btn btn-primary" wx:elif="{{notice.txSnapshot.length}}" bindtap="onGoTodos">继续核对</button>
+      <button class="btn btn-ghost" wx:else bindtap="onGoTodos">去待办页</button>
+      <button class="btn btn-danger" wx:if="{{!isTerminal}}" bindtap="onDismiss">忽略这条</button>
+    </view>
+  </block>
+</view>

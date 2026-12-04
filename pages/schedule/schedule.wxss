@@ -1,0 +1,561 @@
+.week-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.week-nav {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: var(--primary);
+}
+
+.week-info {
+  text-align: center;
+}
+
+.week-num {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.week-range {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 2rpx;
+}
+
+.weekday-head {
+  display: flex;
+  margin: 0 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx 16rpx 0 0;
+  padding: 16rpx 0;
+}
+
+.head-corner {
+  width: 56rpx;
+  flex-shrink: 0;
+}
+
+.head-cell {
+  flex: 1;
+  text-align: center;
+}
+
+.head-label {
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+.head-day {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-top: 4rpx;
+}
+
+.head-today {
+  color: var(--primary);
+}
+
+.grid-scroll {
+  height: 52vh;
+  margin: 0 24rpx;
+  background: #FFFFFF;
+  border-radius: 0 0 16rpx 16rpx;
+  /* 作为 .grid-empty 的定位参照：空态要盖在网格上居中，而不是被 12 行网格撑到下面 */
+  position: relative;
+}
+
+/* 空课表提示。盖在网格之上但不吃点击（pointer-events:none），
+   否则这层提示会挡住网格区域原有的点击。 */
+.grid-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 26rpx;
+  pointer-events: none;
+}
+
+.grid-empty-hint {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.grid-bg {
+  display: grid;
+  grid-template-columns: 56rpx repeat(7, 1fr);
+  grid-auto-rows: 96rpx;
+  position: relative;
+}
+
+.grid-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: var(--text-2);
+  border-bottom: 1rpx solid var(--line);
+}
+
+.grid-line {
+  border-right: 1rpx solid var(--line);
+  border-bottom: 1rpx solid var(--line);
+}
+
+.course-block {
+  margin: 4rpx;
+  border-radius: 10rpx;
+  color: #FFFFFF;
+  padding: 8rpx 10rpx;
+  overflow: hidden;
+  z-index: 2;
+  font-size: 22rpx;
+}
+
+.block-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.block-loc {
+  font-size: 20rpx;
+  opacity: 0.9;
+  margin-top: 2rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-actions {
+  display: flex;
+  margin: 24rpx 24rpx 0;
+}
+
+.page-actions .btn {
+  flex: 1;
+}
+
+.page-actions .btn + .btn {
+  margin-left: 20rpx;
+}
+
+/* ---------- 课程档案（一课一档） ---------- */
+
+.modal-wide {
+  /* 档案要能一次看到多门课，所以放宽高度而不是让用户反复滚 */
+  max-height: 88vh;
+}
+
+.profile-hint {
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin-bottom: 20rpx;
+}
+
+.profile-scroll {
+  max-height: 58vh;
+}
+
+.profile-card {
+  border: 1rpx solid var(--line);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.profile-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.profile-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-count {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: var(--primary);
+}
+
+.profile-line {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* 待补全 / 冲突要能一眼看见——它们是"该去改课表"的信号，
+   和普通信息行不能长一个样 */
+.profile-warn {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--warn);
+  background: var(--warn-light);
+  border-radius: 8rpx;
+  padding: 8rpx 12rpx;
+}
+
+/* ---------- 课程改名影响确认 ---------- */
+
+.impact-summary {
+  font-size: 26rpx;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 16rpx;
+}
+
+.impact-changes {
+  background: var(--fill);
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.impact-change {
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.impact-scroll {
+  max-height: 40vh;
+}
+
+.impact-item {
+  border-bottom: 1rpx solid var(--line);
+  padding: 14rpx 0;
+}
+
+.impact-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.impact-title {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.impact-kind {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 20rpx;
+  color: var(--text-2);
+}
+
+.impact-advice {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--warn);
+}
+
+/* 明确写出"不会动哪些字段"。用户最怕的是点一下把日期也改了，
+   与其让他猜，不如直接写在按钮上方。 */
+.impact-note {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.color-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.color-dot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  border: 4rpx solid transparent;
+  margin-right: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.color-active {
+  border-color: var(--text);
+}
+
+.detail-row {
+  font-size: 28rpx;
+  padding: 12rpx 0;
+}
+
+.import-help {
+  font-size: 24rpx;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 20rpx;
+}
+
+.import-area {
+  width: 100%;
+  height: 260rpx;
+  background: var(--fill);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  font-size: 26rpx;
+}
+
+.ocr-actions {
+  margin: 20rpx 24rpx 0;
+}
+
+.ocr-tip {
+  font-size: 24rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+.ocr-image {
+  width: 100%;
+  height: 220rpx;
+  border-radius: 12rpx;
+  background: var(--fill);
+  margin-bottom: 16rpx;
+}
+
+.ocr-list {
+  max-height: 44vh;
+  margin-bottom: 16rpx;
+}
+
+.ocr-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.ocr-item-main {
+  flex: 1;
+}
+
+.ocr-name {
+  margin-bottom: 10rpx;
+}
+
+.ocr-pickers {
+  display: flex;
+}
+
+.ocr-pickers picker {
+  flex: 1;
+  margin-right: 12rpx;
+}
+
+.ocr-pickers picker:last-child {
+  margin-right: 0;
+}
+
+.ocr-pickers .picker-value {
+  padding: 10rpx 12rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.ocr-del {
+  font-size: 24rpx;
+  color: var(--danger);
+  padding: 8rpx 0 8rpx 20rpx;
+}
+
+/* ==========================================================================
+   AI 多模态课表识别（任务3）
+   --------------------------------------------------------------------------
+   与 OCR 预览的区别：OCR 那条把所有课共用一个周次，这里每门课都有
+   独立的周次/地点/教师，所以每条要能放 6 个可编辑字段。
+   布局刻意用「名称为主轴、其余字段分行」的方式，避免 6 个输入框挤成一团。
+   ========================================================================== */
+
+.ocr-actions-2nd {
+  margin-top: 16rpx;
+}
+
+.ai-course-modal {
+  max-height: 88vh;
+}
+
+.ai-course-tip {
+  font-size: 24rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+/* 提示条：重复 / 缺字段 / 模型的自我说明，三种信息用不同颜色区分 */
+.ai-course-warn {
+  font-size: 24rpx;
+  color: var(--warn);
+  background: var(--warn-light);
+  border-radius: 10rpx;
+  padding: 12rpx 18rpx;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.ai-course-note {
+  font-size: 22rpx;
+  color: var(--text-2);
+  line-height: 1.5;
+  padding: 6rpx 4rpx;
+}
+
+.ai-course-list {
+  max-height: 50vh;
+  margin: 8rpx 0;
+}
+
+.ai-course-item {
+  border: 2rpx solid var(--line);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 18rpx;
+}
+
+/* 疑似重复的课：左侧橙色竖线，提醒用户"这门课你好像已经有了" */
+.ai-course-item.dup {
+  border-color: var(--warn-light);
+  background: var(--warn-light);
+}
+
+.ai-course-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.ai-course-name {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.ai-course-del {
+  font-size: 24rpx;
+  color: var(--danger);
+  padding: 8rpx 0 8rpx 20rpx;
+  flex-shrink: 0;
+}
+
+/* 三个 picker 一行 */
+.ai-course-row {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.ai-course-row > picker,
+.ai-course-row > input {
+  flex: 1;
+}
+
+.ai-course-row > picker {
+  margin-right: 12rpx;
+}
+
+.ai-course-row > picker:last-child {
+  margin-right: 0;
+}
+
+.ai-course-row > input {
+  margin-right: 12rpx;
+}
+
+.ai-course-row > input:last-child {
+  margin-right: 0;
+}
+
+.ai-course-row .picker-value {
+  padding: 12rpx 8rpx;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.ai-course-row .input {
+  padding: 14rpx 16rpx;
+  font-size: 24rpx;
+}
+
+/* 缺字段的输入框标红边框：任务要求"信息缺失"要能被看见，
+   不能让用户以为空着就是没有 */
+.lack {
+  border: 2rpx solid var(--danger);
+  background: var(--danger-light);
+}
+
+.ai-course-note-line {
+  font-size: 22rpx;
+  color: var(--warn);
+  line-height: 1.5;
+  margin-top: 6rpx;
+}
+
+/* 被丢弃的条目：必须显示，否则用户会以为课表就导入的这些 */
+.ai-course-reject {
+  font-size: 22rpx;
+  color: var(--danger);
+  background: var(--danger-light);
+  border-radius: 10rpx;
+  padding: 14rpx 18rpx;
+  margin-top: 12rpx;
+  line-height: 1.6;
+  max-height: 200rpx;
+  overflow-y: auto;
+}
+
+.ai-course-reject-title {
+  font-weight: 600;
+}
+
+/* 加载失败态。与空态**视觉上必须明显不同**，
+   否则用户仍会把它当成"课表是空的"而重新导入或以为本周没课。 */
+.error-state {
+  text-align: center;
+  padding: 56rpx 32rpx;
+}
+
+.error-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.error-hint {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.error-btn {
+  margin: 32rpx auto 0;
+  width: 320rpx;
+}

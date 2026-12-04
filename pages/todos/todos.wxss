@@ -1,0 +1,413 @@
+.date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.date-nav {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: var(--primary);
+}
+
+.date-info {
+  text-align: center;
+}
+
+.date-main {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.date-sub {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 2rpx;
+}
+
+.chip-row {
+  display: flex;
+  margin: 20rpx 24rpx 0;
+}
+
+.chip {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  margin-right: 16rpx;
+}
+
+.chip-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.todo-row:last-child {
+  border-bottom: none;
+}
+
+.todo-check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--text-3);
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+.todo-check.on {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.todo-body {
+  flex: 1;
+}
+
+.todo-text {
+  font-size: 30rpx;
+}
+
+.todo-done .todo-text {
+  color: var(--text-2);
+  text-decoration: line-through;
+}
+
+.todo-meta {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.todo-del {
+  font-size: 24rpx;
+  color: var(--danger);
+  padding: 8rpx 0 8rpx 20rpx;
+}
+
+.quick-phrases {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.quick-phrase {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 28rpx;
+  padding: 8rpx 22rpx;
+  font-size: 24rpx;
+  margin: 0 12rpx 12rpx 0;
+}
+
+/* ---- 一句话添加（自然语言待办）---- */
+.ai-box {
+  margin: 20rpx 24rpx 0;
+  padding: 20rpx 24rpx;
+}
+
+.ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ai-hint {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-left: 16rpx;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ai-close {
+  font-size: 24rpx;
+  color: var(--text-2);
+  padding: 4rpx 8rpx;
+  flex-shrink: 0;
+}
+
+/* 文字 / 图片 切换 */
+.ai-tabs {
+  display: flex;
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.ai-tab {
+  font-size: 24rpx;
+  color: var(--text-2);
+  background: var(--bg);
+  border-radius: 24rpx;
+  padding: 6rpx 20rpx;
+  margin-right: 12rpx;
+}
+
+/* 选中态：主色底 + 白字，和 .chip-primary 保持一致的观感 */
+.ai-tab.on {
+  color: #fff;
+  background: var(--primary);
+}
+
+/* 图片选择区（未选图时显示） */
+.ai-img-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 220rpx;
+  margin-top: 16rpx;
+  background: var(--bg);
+  border: 2rpx dashed var(--text-3);
+  border-radius: 12rpx;
+}
+
+.ai-img-icon {
+  font-size: 48rpx;
+  color: var(--text-2);
+  line-height: 1.2;
+}
+
+.ai-img-text {
+  font-size: 26rpx;
+  color: var(--text);
+  margin-top: 8rpx;
+}
+
+.ai-img-hint {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 6rpx;
+}
+
+/* 已选图片预览 */
+.ai-img-preview {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+  padding: 12rpx;
+  background: var(--bg);
+  border-radius: 12rpx;
+}
+
+.ai-img-thumb {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.ai-img-change {
+  font-size: 24rpx;
+  color: var(--primary);
+  margin-left: 24rpx;
+}
+
+.ai-input {
+  width: 100%;
+  min-height: 88rpx;
+  margin-top: 16rpx;
+  padding: 16rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  line-height: 1.5;
+  background: var(--bg);
+  border-radius: 12rpx;
+}
+
+.ai-examples {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.ai-example {
+  font-size: 22rpx;
+  color: var(--text-2);
+  background: var(--bg);
+  border-radius: 20rpx;
+  padding: 6rpx 16rpx;
+  margin: 0 12rpx 8rpx 0;
+}
+
+.ai-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8rpx;
+}
+
+/* .btn 的 line-height:2.4 在这里会撑得太高，小按钮单独压扁 */
+.btn-sm {
+  font-size: 26rpx;
+  line-height: 2.2;
+  padding: 0 28rpx;
+  border-radius: 36rpx;
+  margin-left: 16rpx;
+}
+
+/* 按钮 disabled 时降低透明度，给出明确反馈。
+   0.5 会让按钮文字低到看不清（实测等效对比度约 3.7，接近大字的 3.0 底线），
+   而"识别全部"这类按钮**正是靠变成可点状态来提示用户去选图**——
+   看不清它，用户就不知道下一步该干什么。0.62 仍明显区别于可点态，
+   但文字读得清。 */
+.btn[disabled] {
+  opacity: 0.62;
+}
+
+/* ==========================================================================
+   AI 多事务解析预览
+   --------------------------------------------------------------------------
+   设计目标：这是一屏"要用户做决定"的面板，所以信息必须**分级**，
+   不能把所有字段平铺成一样重的文字。
+     一级：标题 + 动作标签（用户在决定什么）
+     二级：时间地点课程（这条事务本身）
+     三级：匹配结果 / 字段差异 / 原文证据（决策依据，用底色块和细线分隔）
+   统一使用 app.wxss 里的设计变量，不引入新的颜色。
+   ========================================================================== */
+
+/* 预览面板从底部升起，占满大部分屏幕 */
+
+
+
+
+
+
+
+/* AI 降级提示：橘色细条，明确但不刺眼 */
+
+/* 列表区可滚动，头部与底部操作栏固定 */
+
+
+
+/* 不可执行的项（重复/忽略/冲突）视觉上退到后面 */
+
+
+
+
+
+
+/* 动作标签：不同动作给不同语义色，用户一眼能分辨"新建"和"取消" */
+
+.act-create { background: var(--primary-light); color: var(--primary); }
+.act-update { background: var(--primary-light); color: var(--primary); }
+.act-supplement { background: var(--success-light); color: var(--success); }
+.act-cancel { background: var(--danger-light); color: var(--danger); }
+.act-conflict { background: var(--warn-light); color: var(--warn); }
+.act-clarify { background: var(--warn-light); color: var(--warn); }
+.act-duplicate { background: var(--fill); color: var(--text-2); }
+.act-ignore { background: var(--fill); color: var(--text-2); }
+.act-other { background: var(--fill); color: var(--text-2); }
+
+
+
+
+
+
+/* 匹配结果：用左侧竖线表示"这是与已有数据的关联" */
+
+
+
+
+/* 字段差异：旧值划线、新值加粗高亮，这是最需要用户核对的信息 */
+
+
+
+
+
+
+/* 保留的原信息：刻意做得不显眼但可见——用户需要能确认"没被清掉" */
+
+
+
+/* 原文证据：斜体 + 引号，明确区分"这是用户原话，不是我们的总结" */
+
+
+
+
+
+/* 业务状态提示（替代置信度）。tone 决定点的颜色，文字统一用 --text。 */
+
+
+/* conflict 用警示色：这是唯一"必须由用户裁决、不做就出错"的状态 */
+/* duplicate 用次要文字色：不需要用户做任何事，只是告知，所以存在感要低 */
+/* ask（action=clarify）用主色：需要用户补信息，是"邀请动作"不是"报错" */
+
+
+
+
+
+
+/* 底部操作栏：固定在面板底部，含安全区适配 */
+
+
+
+
+
+
+
+/* 已执行的改动 + 撤销入口 */
+
+
+
+
+
+
+
+/* 纠错入口：做成低调的文字链而不是按钮。
+   它是"发现问题时的出口"，不是主流程动作——做成按钮会跟"提交"抢注意力。 */
+
+
+/* 来路角标（阶段四）：告诉用户这条是谁写的。
+   用浅底小标签而不是彩色大字——它是"可信度线索"，不是要抢标题的位置。 */
+.todo-src {
+  display: inline-block;
+  margin-right: 12rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+}
+
+.todo-src-add {
+  color: var(--success);
+  background: var(--success-light);
+}
+
+.todo-src-change {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.todo-src-remove {
+  color: var(--danger);
+  background: var(--danger-light);
+}
+
+.todo-src-undo {
+  color: var(--warn);
+  background: var(--warn-light);
+}

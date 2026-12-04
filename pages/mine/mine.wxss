@@ -1,0 +1,146 @@
+.user-card {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-btn {
+  width: 120rpx;
+  height: 120rpx;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--fill);
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.nickname-input {
+  font-size: 34rpx;
+  font-weight: 700;
+  min-height: 48rpx;
+}
+
+.user-meta {
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin-top: 6rpx;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-main {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.setting-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.setting-desc {
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin-top: 6rpx;
+  line-height: 1.6;
+}
+
+.weeks-input {
+  width: 120rpx;
+  text-align: center;
+  background: var(--fill);
+  border-radius: 12rpx;
+  padding: 12rpx 16rpx;
+  font-size: 28rpx;
+}
+
+.copy-btn {
+  margin-top: 24rpx;
+}
+
+.phrase-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.phrase-chip {
+  display: flex;
+  align-items: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 28rpx;
+  padding: 8rpx 12rpx 8rpx 22rpx;
+  font-size: 24rpx;
+  margin: 0 12rpx 12rpx 0;
+}
+
+.phrase-del {
+  margin-left: 10rpx;
+  padding: 0 6rpx;
+  font-size: 28rpx;
+  color: var(--text-2);
+}
+
+.phrase-empty {
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin-top: 16rpx;
+}
+
+.phrase-add {
+  display: flex;
+  margin-top: 8rpx;
+}
+
+.phrase-input {
+  flex: 1;
+}
+
+.phrase-btn {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.share-btn {
+  padding: 0 28rpx;
+  font-size: 24rpx;
+  line-height: 2.2;
+  flex-shrink: 0;
+}
+
+.arrow {
+  color: var(--text-3);
+  font-size: 40rpx;
+  padding-left: 16rpx;
+}

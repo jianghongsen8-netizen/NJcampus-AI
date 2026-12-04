@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="card">
+    <view class="doc-title">用户协议</view>
+    <text class="doc-text" user-select>{{agreement}}</text>
+  </view>
+  <view class="card">
+    <view class="doc-title">隐私政策</view>
+    <text class="doc-text" user-select>{{privacy}}</text>
+  </view>
+</view>

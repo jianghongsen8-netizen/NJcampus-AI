@@ -1,0 +1,32 @@
+# ---- 密钥与本地私有配置（绝不入库）----
+.env
+.env.*
+!.env.example
+# 云函数本地密钥（只随云函数上传到腾讯云，不进前端包）
+cloudfunctions/*/config.local.js
+# 开发者工具私有配置（含本机 AppID / 编译设置）
+project.private.config.json
+
+# ---- 依赖 ----
+node_modules/
+cloudfunctions/*/node_modules/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- 构建与运行产物 ----
+*.log
+*.report.json
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- 个人素材（头像、截图、预览二维码等）----
+小程序头像.jpg

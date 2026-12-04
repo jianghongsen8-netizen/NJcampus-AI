@@ -1,0 +1,10 @@
+{
+  "name": "aiParse",
+  "version": "1.0.0",
+  "description": "自然语言待办解析（调用 DeepSeek）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "openai": "^4.77.0"
+  }
+}

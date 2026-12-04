@@ -1,0 +1,134 @@
+<!--
+  AI 多事务确认面板。
+
+  ## 它解决什么问题
+
+  模型从一段通知里可能识别出**多条**事务，还可能是"改期/取消/重复"这类
+  需要在已有待办上做动作的情况。这些都不能直接写库 —— 必须先摊开给用户看：
+  识别到了什么、和哪条已有待办对上了、哪些字段会变、原文是什么，
+  用户勾选之后才执行。
+
+  ## 为什么是组件
+
+  这套面板原本只长在待办页上。首页也要用它时，**复制一份是最糟的选择**：
+  两边的勾选逻辑、差异展示、状态提示会各自演化，最后变成两个"看起来一样
+  但行为不同"的面板。抽成组件后两页共用一份，样式也靠
+  `styleIsolation: isolated` 隔开。
+
+  ## 状态谁持有
+
+  **状态全部由页面持有**（`views` / `summary` 都是页面算好传进来的），
+  组件只负责渲染和把用户操作抛回页面。这样勾选逻辑只有一份，
+  不会出现"组件改了状态、页面不知道"的分裂。
+-->
+<view class="overlay tx-overlay" wx:if="{{open}}">
+    <view class="tx-sheet">
+      <view class="tx-sheet-head">
+        <view class="tx-sheet-title">识别结果</view>
+        <view class="tx-sheet-sub" wx:if="{{summary}}">
+          共 {{summary.total}} 条 ·
+          <text wx:if="{{summary.creatable}}">可处理 {{summary.creatable}}</text>
+          <text wx:if="{{summary.duplicates}}"> · 重复 {{summary.duplicates}}</text>
+          <text wx:if="{{summary.needAttention}}" class="tx-warn"> · 待确认 {{summary.needAttention}}</text>
+          <text wx:if="{{summary.ignored}}"> · 忽略 {{summary.ignored}}</text>
+        </view>
+        <view class="tx-sheet-close" bindtap="onTxClose">关闭</view>
+      </view>
+
+      <view class="tx-degraded" wx:if="{{degraded}}">
+        AI 暂时不可用，以下结果由本地规则解析，请重点核对日期
+      </view>
+
+      <scroll-view class="tx-list" scroll-y>
+        <view class="tx-item {{item.selected ? 'on' : ''}} {{item.selectable ? '' : 'disabled'}}"
+              wx:for="{{views}}" wx:key="planId"
+              data-id="{{item.planId}}" bindtap="onTxToggle">
+
+          <view class="tx-item-head">
+            <view class="tx-check {{item.selected ? 'on' : ''}}" wx:if="{{item.selectable}}">
+              <text wx:if="{{item.selected}}">✓</text>
+            </view>
+            <view class="tx-check tx-check-lock" wx:else>
+              <text>—</text>
+            </view>
+            <text class="tx-title">{{item.title}}</text>
+            <text class="tx-act {{item.actionClass}}">{{item.actionLabel}}</text>
+          </view>
+
+          <view class="tx-meta">
+            <text class="tx-type {{item.typeClass}}">{{item.typeLabel}}</text>
+            <text class="tx-when">{{item.when}}</text>
+            <text class="tx-place" wx:if="{{item.place}}">📍{{item.place}}</text>
+            <text class="tx-course" wx:if="{{item.relatedCourse}}">📘{{item.relatedCourse}}</text>
+          </view>
+
+          <!-- 与历史任务的匹配结果 -->
+          <view class="tx-match" wx:if="{{item.targetTitle}}">
+            <text class="tx-match-label">匹配到已有待办</text>
+            <text class="tx-match-title">{{item.targetTitle}}</text>
+            <text class="tx-match-when" wx:if="{{item.targetWhen}}">{{item.targetWhen}}</text>
+          </view>
+
+          <!-- 字段级差异 -->
+          <view class="tx-diff" wx:if="{{item.changes.length}}">
+            <view class="tx-diff-row" wx:for="{{item.changes}}" wx:for-item="ch" wx:key="label">
+              <text class="tx-diff-label">{{ch.label}}</text>
+              <text class="tx-diff-from">{{ch.from}}</text>
+              <text class="tx-diff-arrow">→</text>
+              <text class="tx-diff-to">{{ch.to}}</text>
+            </view>
+          </view>
+
+          <!-- 新通知没提到、因此保留原值的字段（让用户看得见"没被清空"） -->
+          <view class="tx-kept" wx:if="{{item.kept.length}}">
+            <text class="tx-kept-label">保留原有信息：</text>
+            <text class="tx-kept-item" wx:for="{{item.kept}}" wx:for-item="k" wx:key="label">{{k.label}} {{k.value}}</text>
+          </view>
+
+          <!-- 原始通知证据 -->
+          <view class="tx-evidence" wx:if="{{item.evidence}}">
+            <text class="tx-evidence-label">原文</text>
+            <text class="tx-evidence-text">{{item.evidence}}</text>
+          </view>
+
+          <!-- 动作说明 / 需注意的点 -->
+          <view class="tx-reason">{{item.reason}}</view>
+          <view class="tx-correction" wx:for="{{item.corrections}}" wx:for-item="c" wx:key="*this">{{c}}</view>
+
+          <!--
+            业务状态提示（替代置信度标签）。
+            tone 只在需要用户做决定时才非空：冲突 / 重复 / 信息不足。
+            这里**刻意不显示任何"把握程度/置信度"** —— 评测已证明它没有分辨力
+            （高/低置信档日期正确率都是 100%），展示只会让用户虚假放心。
+            详见 docs/产品决策记录.md。
+          -->
+          <view class="tx-status" wx:if="{{item.statusText}}">
+            <text class="tx-status-dot tx-status-{{item.statusTone}}">●</text>
+            <text class="tx-status-text">{{item.statusText}}</text>
+          </view>
+          <view class="tx-ask" wx:if="{{item.statusAsk}}">{{item.statusAsk}}</view>
+
+          <!-- 缺字段：用可读标签，不要渲染内部代号（原来会显示 "缺少信息：time"） -->
+          <view class="tx-missing" wx:if="{{item.missingGuide.length}}">
+            <text class="tx-missing-label">缺少信息</text>
+            <text class="tx-missing-item" wx:for="{{item.missingGuide}}" wx:for-item="m" wx:key="code">{{m.label}}</text>
+          </view>
+        </view>
+
+        <view class="tx-empty" wx:if="{{!views.length}}">没有识别到需要处理的事项</view>
+      </scroll-view>
+
+      <view class="tx-sheet-foot">
+        <view class="tx-foot-bar">
+          <view class="tx-select-all" bindtap="onTxToggleAll">全选 / 全不选</view>
+          <text class="tx-foot-hint">只处理勾选的项</text>
+        </view>
+        <view class="tx-foot-actions">
+          <button class="btn btn-ghost" bindtap="onTxClose">取消</button>
+          <button class="btn btn-primary" bindtap="onTxSubmit" disabled="{{loading}}">
+            {{loading ? '处理中…' : '确认并写入'}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>

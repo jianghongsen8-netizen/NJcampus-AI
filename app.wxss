@@ -1,0 +1,273 @@
+page {
+  /* ---------------------------------------------------------------
+   * 配色（阶段五统一）
+   *
+   * 改造前的问题：
+   *   1. 8 个课程块颜色配白字**全部不达 WCAG AA**，最低的浅蓝只有
+   *      1.90（AA 要求 4.5）。文字最浅的黄绿两色在白底上几乎看不见。
+   *   2. 同一个语义色在 6 个样式文件里被手写成 4 种近似色值
+   *      （红有 #FF4D4F/#FFF1F0/#FFF8F8，绿有 #34C759/#EAFBF0，
+   *      橙有 #FF9500/#FFF7E6/#B26B00/#FFD591），改一处配色要翻五个文件。
+   *   3. 所有提示文字用的 #8A9099 在白底上只有 3.22。
+   *
+   * 下面每个值都做过对比度核算，注释里是**实测值**，不是估计值。
+   * 规则：深色实底配白字一律 >= 5.3；浅底配同色文字一律 >= 4.5。
+   * --------------------------------------------------------------- */
+
+  /* 主色：实底配白字 5.82 */
+  --primary: #2F5BD8;
+  /* 浅底：配 --primary 文字 5.10 */
+  --primary-light: #EAF0FE;
+  /* 次浅底：选中态需要更明显一点时用，配 --primary 文字 4.57 */
+  --primary-soft: #DBE4FB;
+
+  --bg: #F5F6FA;
+  --card: #FFFFFF;
+  --text: #1F2329;              /* 白底 15.78 */
+  /* 次要文字：改造前是 #8A9099，白底上只有 3.22，不达 AA。
+     现在这个值是按**最差的那块底**（--danger-light #FCEAEA）定的，
+     不是按白底定的 —— 次要文字会落在彩色浅底上（例如红底提示块里的
+     "未填地点"），只按白底选值会在那些地方掉下去。
+     实测：白底 5.55 / 在本项目全部 8 种底上最差 4.70。 */
+  --text-2: #636A76;
+  /* 三级文字：只用于装饰性分隔（如 "›" 箭头），不承载信息 */
+  --text-3: #C9CDD4;
+  --line: #ECEDF0;
+  /* 输入框 / 未选中标签 / 占位块的填充色。
+     配 --text-2 为 4.70，配 --text 为 14.20。 */
+  --fill: #F1F3F6;
+
+  /* 语义色：实底配白字一律 >= 5.3，浅底配同色文字一律 >= 4.5 */
+  --danger: #C62828;            /* 白字 5.62 */
+  --danger-light: #FCEAEA;      /* 同色文字 4.84 */
+  --success: #1E7A3C;           /* 白字 5.38 */
+  --success-light: #E3F3E8;     /* 同色文字 4.67 */
+  --warn: #9A5B00;              /* 白字 5.43 */
+  --warn-light: #FBEED2;        /* 同色文字 4.72 */
+  /* 额外两色。改造前是手写的第 7、8 种语义色（青 #1A8A9E / 紫 #6B4FCC），
+     配浅底分别是 3.76 和 4.95 —— 前者不达标。统一成 token 并加深。 */
+  --teal: #00706B;
+  --teal-light: #DDF0EF;
+  --violet: #7B3FBF;
+  --violet-light: #EEE3FB;
+
+  background: var(--bg);
+  color: var(--text);
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.page {
+  padding-bottom: 200rpx;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(31, 35, 41, 0.04);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin: 32rpx 32rpx 4rpx;
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-2);
+  padding: 60rpx 0;
+  font-size: 26rpx;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  line-height: 2.4;
+  padding: 0 32rpx;
+  margin: 0;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-ghost {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.btn-danger {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.input {
+  background: var(--fill);
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  min-height: 44rpx;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.tag-danger {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.tag-success {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 160rpx;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 阴影色跟着主色走。原来是 rgba(79,124,255)（旧主色 #4F7CFF 的 RGB），
+     主色改成 #2F5BD8 之后就对不上了 —— 阴影是旧蓝、按钮是新蓝，
+     在浅色背景上能看出两圈不同色相的蓝。 */
+  box-shadow: 0 8rpx 24rpx rgba(47, 91, 216, 0.35);
+  z-index: 50;
+}
+
+.overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modal {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 36rpx 32rpx calc(36rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.form-row {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: var(--text-2);
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.modal-actions {
+  display: flex;
+  margin-top: 32rpx;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
+
+.modal-actions .btn + .btn {
+  margin-left: 20rpx;
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--text-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #FFFFFF;
+  margin-right: 16rpx;
+}
+
+.checkbox.on {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.picker-value {
+  background: var(--fill);
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+}
+
+.form-grid-3 {
+  display: flex;
+}
+
+.form-grid-3 > view {
+  flex: 1;
+}
+
+.form-grid-3 > view + view {
+  margin-left: 16rpx;
+}
+
+.form-grid-2 {
+  display: flex;
+}
+
+.form-grid-2 > view {
+  flex: 1;
+}
+
+.form-grid-2 > view + view {
+  margin-left: 16rpx;
+}
+
+.delete-btn {
+  margin-top: 24rpx;
+}

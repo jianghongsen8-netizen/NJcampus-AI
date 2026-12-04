@@ -1,0 +1,126 @@
+<view class="page">
+  <view class="card user-card">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{user.avatarUrl}}" class="avatar" src="{{user.avatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="avatar avatar-placeholder">👤</view>
+    </button>
+    <view class="user-info">
+      <input class="nickname-input" type="nickname" placeholder="点击填写昵称" value="{{user.nickname}}" bindblur="onNicknameInput" />
+      <view class="user-meta">{{modeLabel}}{{envId ? ' · ' + envId : ''}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="setting-row">
+      <view class="setting-main">
+        <view class="setting-title">每日提醒</view>
+        <view class="setting-desc">每天按设定时间推送今日待办与课程摘要</view>
+      </view>
+      <switch checked="{{dailyEnabled}}" color="#2F5BD8" bindchange="onDailySwitch" />
+    </view>
+    <view class="setting-row">
+      <view class="setting-main">
+        <view class="setting-title">每日提醒时间</view>
+        <view class="setting-desc">设定后每天到这个时间推送（如 08:00）</view>
+      </view>
+      <picker mode="time" value="{{dailyTime}}" bindchange="onDailyTimeChange">
+        <view class="picker-value">{{dailyTime}}</view>
+      </picker>
+    </view>
+    <view class="setting-row">
+      <view class="setting-main">
+        <view class="setting-title">开学日期（第一周周一）</view>
+        <view class="setting-desc">用于计算"第几周"</view>
+      </view>
+      <picker mode="date" value="{{semesterStart}}" bindchange="onSemesterChange">
+        <view class="picker-value">{{semesterStart}}</view>
+      </picker>
+    </view>
+    <view class="setting-row">
+      <view class="setting-main">
+        <view class="setting-title">学期总周数</view>
+        <view class="setting-desc">影响课程表周切换范围</view>
+      </view>
+      <input class="weeks-input" type="number" value="{{totalWeeks}}" bindblur="onWeeksInput" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="setting-title">课程表导入模板</view>
+    <view class="setting-desc">复制模板 → 粘贴到 Excel 填写 → 另存为 CSV → 在课程页"批量导入"</view>
+    <button class="btn btn-ghost copy-btn" bindtap="copyTemplate">复制模板</button>
+  </view>
+
+  <view class="card">
+    <view class="setting-title">常用短语</view>
+    <view class="setting-desc">待办新建时点一下即可填入，可在这里增删</view>
+    <view class="phrase-list">
+      <view class="phrase-chip" wx:for="{{quickPhrases}}" wx:key="*this">
+        <text>{{item}}</text>
+        <text class="phrase-del" data-index="{{index}}" catchtap="removePhrase">×</text>
+      </view>
+      <view class="phrase-empty" wx:if="{{!quickPhrases.length}}">暂无短语，点下方添加</view>
+    </view>
+    <view class="phrase-add">
+      <input class="input phrase-input" placeholder="输入短语，如：写作业" value="{{newPhrase}}" bindinput="onPhraseInput" confirm-type="done" bindconfirm="addPhrase" />
+      <button class="btn btn-primary phrase-btn" bindtap="addPhrase">添加</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="setting-title">提醒授权</view>
+    <view class="setting-row">
+      <view class="setting-main">
+        <view class="setting-title">重新授权提醒</view>
+        <view class="setting-desc">微信订阅消息是「授权一次、只能发一条」，且一次点击只能授权 1 条。额度用完就收不到提醒，点一次补 1 条，需要更多就多点几次。</view>
+      </view>
+      <button class="btn btn-ghost share-btn" bindtap="renewRemindAuth">补充额度</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="setting-title">产品与分享</view>
+    <view class="setting-row">
+      <view class="setting-main">
+        <view class="setting-title">分享给同学</view>
+        <view class="setting-desc">转发小程序，一起管理课程与 DDL</view>
+      </view>
+      <button class="btn btn-ghost share-btn" open-type="share">分享</button>
+    </view>
+    <view class="setting-row">
+      <view class="setting-main">
+        <view class="setting-title">环境自检</view>
+        <view class="setting-desc">检查云环境、云函数与数据库集合</view>
+      </view>
+      <button class="btn btn-ghost share-btn" bindtap="runEnvCheck">检测</button>
+    </view>
+    <view class="setting-row" bindtap="goAudit">
+      <view class="setting-main">
+        <view class="setting-title">操作记录</view>
+        <view class="setting-desc">AI 改过哪些待办、依据是什么、能不能撤销</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+    <view class="setting-row" bindtap="goFeedback">
+      <view class="setting-main">
+        <view class="setting-title">反馈纠错</view>
+        <view class="setting-desc">识别结果不对？告诉我们哪里错了</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+    <view class="setting-row" bindtap="goLegal">
+      <view class="setting-main">
+        <view class="setting-title">用户协议与隐私政策</view>
+        <view class="setting-desc">查看协议全文</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="setting-title">关于</view>
+    <view class="setting-desc">AI日程提醒 v{{version}} · MVP</view>
+    <view class="setting-desc">路线图：AI 自然语言解析、uni-app 跨端</view>
+    <button class="btn btn-ghost copy-btn" bindtap="reloadUser">刷新登录状态</button>
+  </view>
+</view>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" role="img" aria-label="工程可信度：验证手段与规模">
+<title>工程可信度：验证手段与规模</title><desc>1722 条断言、15 项静态检查、286 次真实模型调用、4 份审计</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#C9CDD4"/></marker></defs>
+<rect width="1180" height="560" fill="#FBFCFE"/>
+<text x="36" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#1F2329" text-anchor="start">工程可信度：怎么证明它是对的</text>
+<text x="36" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400" fill="#636A76" text-anchor="start">作品集里最容易造假的就是「测试通过」。所以这里写的是**可复现的命令**与**断言条数**，不是形容词。</text>
+<rect x="36" y="100" width="356" height="104" rx="10" fill="#E3F3E8" stroke="#1E7A3C" stroke-width="1"/>
+<text x="56" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#1E7A3C" text-anchor="start">1,722</text>
+<text x="56" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">条断言 / 0 失败</text>
+<text x="56" y="190" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">backend/test_js_logic.py</text>
+<rect x="408" y="100" width="356" height="104" rx="10" fill="#E3F3E8" stroke="#1E7A3C" stroke-width="1"/>
+<text x="428" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#1E7A3C" text-anchor="start">15</text>
+<text x="428" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">项静态检查 / 0 失败</text>
+<text x="428" y="190" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">backend/run_local_checks.py</text>
+<rect x="780" y="100" width="356" height="104" rx="10" fill="#EEE3FB" stroke="#7B3FBF" stroke-width="1"/>
+<text x="800" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#7B3FBF" text-anchor="start">286</text>
+<text x="800" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">次真实模型调用 / 0 失败</text>
+<text x="800" y="190" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">evals/runtime/run.js</text>
+<rect x="36" y="218" width="356" height="104" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="56" y="264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#2F5BD8" text-anchor="start">24</text>
+<text x="56" y="288" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">个埋点事件 / 8 组</text>
+<text x="56" y="308" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">utils/track.js</text>
+<rect x="408" y="218" width="356" height="104" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="428" y="264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#2F5BD8" text-anchor="start">137</text>
+<text x="428" y="288" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">条断言专测埋点层</text>
+<text x="428" y="308" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">test_js_logic.py §5a10-12</text>
+<rect x="780" y="218" width="356" height="104" rx="10" fill="#FBEED2" stroke="#9A5B00" stroke-width="1"/>
+<text x="800" y="264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="30" font-weight="700" fill="#9A5B00" text-anchor="start">38</text>
+<text x="800" y="288" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">个埋点调用点受守卫</text>
+<text x="800" y="308" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="400" fill="#636A76" text-anchor="start">backend/check_track_calls.py</text>
+<rect x="36" y="348" width="1108" height="180" rx="10" fill="#FFFFFF" stroke="#2F5BD8" stroke-width="1"/>
+<text x="56" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#2F5BD8" text-anchor="start">防守型测试：专门证明「守卫真的拦得住」</text>
+<rect x="56" y="394" width="1068" height="34" rx="10" fill="#F1F3F6" stroke="#ECEDF0" stroke-width="1"/>
+<text x="70" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="start">✓</text>
+<text x="92" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">埋点空串守卫自检</text>
+<text x="330" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#2F5BD8" text-anchor="start">6 项</text>
+<text x="400" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">证明它既拦得住 page: ctx.page，又不会误报字面量和注释里的例子</text>
+<rect x="56" y="434" width="1068" height="34" rx="10" fill="#F1F3F6" stroke="#ECEDF0" stroke-width="1"/>
+<text x="70" y="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="start">✓</text>
+<text x="92" y="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">集合清单一致性负向测试</text>
+<text x="330" y="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#2F5BD8" text-anchor="start">1 项</text>
+<text x="400" y="456" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">故意从 aiParse 删掉 track，确认检查真的报错（一个永远说「没问题」的守卫比没有更危险）</text>
+<rect x="56" y="474" width="1068" height="34" rx="10" fill="#F1F3F6" stroke="#ECEDF0" stroke-width="1"/>
+<text x="70" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E7A3C" text-anchor="start">✓</text>
+<text x="92" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">评测口径 bug 复盘</text>
+<text x="330" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#2F5BD8" text-anchor="start">2 个</text>
+<text x="400" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">漏抽条目退出分母、title:null 被按漏抽计 —— 两个都写进报告，因为评测给错数比没跑更危险</text>
+</svg>

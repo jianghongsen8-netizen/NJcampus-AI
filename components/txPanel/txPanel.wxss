@@ -1,0 +1,440 @@
+/* AI 多事务确认面板的样式。
+ *
+ * ## 为什么在这里而不是页面里
+ *
+ * 这套面板过去只长在待办页上（`pages/todos/todos.wxss`）。首页也要用同一套
+ * 面板时，**复制一份 CSS 是最糟的选择** —— 两处样式会各自演化，
+ * 改了一处忘了另一处，界面上就会出现两个"看起来一样但间距不同"的面板。
+ *
+ * 抽成组件后样式由 `styleIsolation: isolated` 天然隔离，两页共用同一份。
+ *
+ * ## 依赖
+ *
+ * 用到了全局 `app.wxss` 里的 CSS 变量（`--card`/`--line` 等）和
+ * `.overlay`、`.btn` 系列。这些是全局样式，组件内可以直接用。
+ */
+
+.tx-overlay {
+  align-items: flex-end;
+}
+
+.tx-sheet {
+  width: 100%;
+  max-height: 88vh;
+  background: var(--card);
+  border-radius: 28rpx 28rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.tx-sheet-head {
+  padding: 32rpx 32rpx 20rpx;
+  border-bottom: 2rpx solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  position: relative;
+}
+
+.tx-sheet-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-right: 16rpx;
+}
+
+.tx-sheet-sub {
+  font-size: 24rpx;
+  color: var(--text-2);
+  flex: 1;
+}
+
+.tx-warn {
+  color: var(--warn);
+}
+
+.tx-sheet-close {
+  font-size: 26rpx;
+  color: var(--text-2);
+  padding: 8rpx 4rpx 8rpx 24rpx;
+}
+
+.tx-degraded {
+  margin: 16rpx 32rpx 0;
+  padding: 14rpx 20rpx;
+  background: var(--warn-light);
+  color: var(--warn);
+  font-size: 24rpx;
+  border-radius: 12rpx;
+  line-height: 1.5;
+}
+
+.tx-list {
+  flex: 1;
+  max-height: 60vh;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+.tx-item {
+  border: 2rpx solid var(--line);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 20rpx 0;
+  background: var(--card);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.tx-item.on {
+  border-color: var(--primary);
+  background: var(--fill);
+}
+
+.tx-item.disabled {
+  opacity: 0.72;
+  background: var(--fill);
+}
+
+.tx-item-head {
+  display: flex;
+  align-items: center;
+}
+
+.tx-check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--text-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #FFFFFF;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.tx-check.on {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.tx-check-lock {
+  border-style: dashed;
+  border-color: var(--text-3);
+  color: var(--text-2);
+}
+
+.tx-title {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-right: 12rpx;
+}
+
+.tx-act {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  flex-shrink: 0;
+}
+
+.tx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14rpx;
+  margin-left: 56rpx;
+}
+
+.tx-type {
+  font-size: 22rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 16rpx;
+  margin-right: 14rpx;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.tx-tag-work { background: var(--primary-light); color: var(--primary); }
+
+.tx-tag-exam { background: var(--danger-light); color: var(--danger); }
+
+.tx-tag-meet { background: var(--success-light); color: var(--success); }
+
+.tx-tag-act { background: var(--warn-light); color: var(--warn); }
+
+.tx-tag-course { background: var(--violet-light); color: var(--violet); }
+
+.tx-tag-pay { background: var(--teal-light); color: var(--teal); }
+
+.tx-tag-other { background: var(--fill); color: var(--text-2); }
+
+.tx-when {
+  font-size: 24rpx;
+  color: var(--text);
+  margin-right: 14rpx;
+}
+
+.tx-place,
+.tx-course {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-right: 14rpx;
+}
+
+.tx-match {
+  margin: 18rpx 0 0 56rpx;
+  padding: 14rpx 18rpx;
+  background: var(--primary-light);
+  border-radius: 12rpx;
+  border-left: 6rpx solid var(--primary);
+}
+
+.tx-match-label {
+  display: block;
+  font-size: 22rpx;
+  color: var(--primary);
+  margin-bottom: 6rpx;
+}
+
+.tx-match-title {
+  font-size: 26rpx;
+  color: var(--text);
+  margin-right: 12rpx;
+}
+
+.tx-match-when {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.tx-diff {
+  margin: 14rpx 0 0 56rpx;
+}
+
+.tx-diff-row {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+  flex-wrap: wrap;
+}
+
+.tx-diff-label {
+  font-size: 22rpx;
+  color: var(--text-2);
+  width: 130rpx;
+  flex-shrink: 0;
+}
+
+.tx-diff-from {
+  font-size: 24rpx;
+  color: var(--text-2);
+  text-decoration: line-through;
+}
+
+.tx-diff-arrow {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin: 0 12rpx;
+}
+
+.tx-diff-to {
+  font-size: 26rpx;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tx-kept {
+  margin: 10rpx 0 0 56rpx;
+  padding: 10rpx 16rpx;
+  background: var(--fill);
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.tx-kept-label {
+  color: var(--text-2);
+}
+
+.tx-kept-item {
+  margin-right: 16rpx;
+}
+
+.tx-evidence {
+  margin: 14rpx 0 0 56rpx;
+  padding: 12rpx 18rpx;
+  background: var(--fill);
+  border-radius: 10rpx;
+}
+
+.tx-evidence-label {
+  font-size: 20rpx;
+  color: var(--text-2);
+  margin-right: 10rpx;
+}
+
+.tx-evidence-text {
+  font-size: 24rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.tx-reason {
+  margin: 14rpx 0 0 56rpx;
+  font-size: 24rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.tx-correction {
+  margin: 8rpx 0 0 56rpx;
+  font-size: 22rpx;
+  color: var(--warn);
+  line-height: 1.6;
+}
+
+.tx-status {
+  display: flex;
+  align-items: flex-start;
+  margin: 10rpx 0 0 56rpx;
+  font-size: 23rpx;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.tx-status-dot {
+  margin-right: 8rpx;
+  font-size: 18rpx;
+  line-height: 1.9;
+}
+
+.tx-status-conflict { color: var(--danger); }
+
+.tx-status-duplicate { color: var(--text-2); }
+
+.tx-status-ask { color: var(--primary); }
+
+.tx-ask {
+  margin: 4rpx 0 0 82rpx;
+  font-size: 22rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.tx-missing {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin: 8rpx 0 0 56rpx;
+  font-size: 22rpx;
+  color: var(--danger);
+}
+
+.tx-missing-label {
+  margin-right: 8rpx;
+  color: var(--text-2);
+}
+
+.tx-missing-item {
+  margin-right: 12rpx;
+}
+
+.tx-empty {
+  text-align: center;
+  color: var(--text-2);
+  font-size: 26rpx;
+  padding: 80rpx 0;
+}
+
+.tx-sheet-foot {
+  padding: 20rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-top: 2rpx solid var(--line);
+  background: var(--card);
+}
+
+.tx-foot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.tx-select-all {
+  font-size: 26rpx;
+  color: var(--primary);
+}
+
+.tx-foot-hint {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.tx-foot-actions {
+  display: flex;
+}
+
+.tx-foot-actions .btn {
+  flex: 1;
+}
+
+.tx-foot-actions .btn + .btn {
+  margin-left: 20rpx;
+}
+
+.tx-done {
+  border-left: 6rpx solid var(--success);
+}
+
+.tx-done-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.tx-done-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+  border-top: 2rpx solid var(--line);
+}
+
+.tx-done-body {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+}
+
+.tx-done-title-text {
+  font-size: 28rpx;
+  margin-right: 14rpx;
+}
+
+.tx-done-act {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.tx-undo {
+  font-size: 26rpx;
+  color: var(--primary);
+  padding: 8rpx 20rpx;
+  background: var(--primary-light);
+  border-radius: 24rpx;
+}
+
+.tx-feedback {
+  padding: 20rpx 0;
+  text-align: center;
+}
+
+.tx-feedback-text {
+  font-size: 25rpx;
+  color: var(--text-2);
+  text-decoration: underline;
+}

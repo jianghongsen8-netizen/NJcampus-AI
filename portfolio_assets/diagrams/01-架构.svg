@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-label="Campus AI 总体架构">
+<title>Campus AI 总体架构</title><desc>四层结构：小程序页面、确定性服务层、受约束的 AI 层、云函数与数据库</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#C9CDD4"/></marker></defs>
+<rect width="1180" height="760" fill="#FBFCFE"/>
+<text x="36" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="#1F2329" text-anchor="start">Campus AI 总体架构</text>
+<text x="36" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400" fill="#636A76" text-anchor="start">大模型只做语义理解；时间计算、校验、执行、调度、历史恢复全部由确定性代码负责</text>
+<rect x="36" y="92" width="1108" height="132" rx="12" fill="#FFFFFF" stroke="#2F5BD8" stroke-width="1"/>
+<text x="50" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#2F5BD8" text-anchor="start">① 小程序端 · 10 个页面 / 5 个 Tab</text>
+<rect x="58" y="126" width="104" height="44" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="70" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">今日</text>
+<rect x="176" y="126" width="104" height="44" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="188" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">课程</text>
+<rect x="294" y="126" width="104" height="44" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="306" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">待办</text>
+<rect x="412" y="126" width="104" height="44" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="424" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">日历</text>
+<rect x="530" y="126" width="104" height="44" rx="10" fill="#EAF0FE" stroke="#2F5BD8" stroke-width="1"/>
+<text x="542" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1F2329" text-anchor="start">我的</text>
+<text x="58" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">5 个 Tab 保持原样，未新增 Tab</text>
+<rect x="636" y="126" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1"/>
+<text x="648" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" fill="#1F2329" text-anchor="start">通知待核对</text>
+<rect x="736" y="126" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1"/>
+<text x="748" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" fill="#1F2329" text-anchor="start">通知详情</text>
+<rect x="836" y="126" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1"/>
+<text x="848" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" fill="#1F2329" text-anchor="start">操作追溯</text>
+<rect x="936" y="126" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1"/>
+<text x="948" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" fill="#1F2329" text-anchor="start">意见反馈</text>
+<rect x="1036" y="126" width="92" height="44" rx="10" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1"/>
+<text x="1048" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" fill="#1F2329" text-anchor="start">协议</text>
+<text x="636" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">5 个非 Tab 页（二级页）</text>
+<rect x="36" y="244" width="1108" height="130" rx="12" fill="#E3F3E8" stroke="#1E7A3C" stroke-width="1"/>
+<text x="50" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E7A3C" text-anchor="start">② 确定性服务层 · 这些模块不允许大模型介入</text>
+<rect x="54" y="276" width="126" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="66" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">date.js</text>
+<text x="66" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">日期归一化</text>
+<rect x="190" y="276" width="126" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="202" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">nlTodo.js</text>
+<text x="202" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">契约 + 规则兜底</text>
+<rect x="326" y="276" width="126" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="338" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">txMatch.js</text>
+<text x="338" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">匹配 / 差异 / 撤销</text>
+<rect x="462" y="276" width="126" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="474" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">courseDeps.js</text>
+<text x="474" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">课程↔待办依赖</text>
+<rect x="598" y="276" width="126" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="610" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">risk.js</text>
+<text x="610" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">风险分级</text>
+<rect x="734" y="276" width="126" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="746" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">audit.js</text>
+<text x="746" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">操作历史</text>
+<rect x="870" y="276" width="126" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="882" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">track.js</text>
+<text x="882" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">埋点 24 事件</text>
+<rect x="1006" y="276" width="126" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A3C" stroke-width="1"/>
+<text x="1018" y="297" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1F2329" text-anchor="start">store.js</text>
+<text x="1018" y="315" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">唯一写库入口</text>
+<text x="54" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1E7A3C" text-anchor="start">关键约束：模型产出的每条动作都必须带 confirmed=true 才允许落库（store.applyPlans 内校验）</text>
+<rect x="36" y="394" width="1108" height="148" rx="12" fill="#EEE3FB" stroke="#7B3FBF" stroke-width="1"/>
+<text x="50" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#7B3FBF" text-anchor="start">③ AI 层 · 受控、单次工具调用、可降级</text>
+<rect x="56" y="428" width="226" height="92" rx="10" fill="#FFFFFF" stroke="#7B3FBF" stroke-width="1"/>
+<text x="68" y="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#1F2329" text-anchor="start">上下文增强</text>
+<text x="68" y="488" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">今天日期 / 已有课程
+已有待办 / 用户课表</text>
+<rect x="302" y="428" width="226" height="92" rx="10" fill="#FFFFFF" stroke="#7B3FBF" stroke-width="1"/>
+<text x="314" y="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#1F2329" text-anchor="start">受约束的单个工具</text>
+<text x="314" y="488" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">extract_transactions
+(JSON Schema)</text>
+<rect x="548" y="428" width="226" height="92" rx="10" fill="#FFFFFF" stroke="#7B3FBF" stroke-width="1"/>
+<text x="560" y="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#1F2329" text-anchor="start">结构化输出</text>
+<text x="560" y="488" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">只能是枚举内的 action
+title / date / time / place</text>
+<rect x="794" y="428" width="226" height="92" rx="10" fill="#FFFFFF" stroke="#7B3FBF" stroke-width="1"/>
+<text x="806" y="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#1F2329" text-anchor="start">确定性后处理</text>
+<text x="806" y="488" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">规则校验 → 置信度
+必要时降级到纯规则</text>
+<text x="56" y="530" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#7B3FBF" text-anchor="start">禁止：让模型直接执行数据库操作 / 自由文本回答 / 多轮自主规划（未引入 Multi-Agent、未引入 RAG·MCP·LangGraph）</text>
+<rect x="36" y="562" width="1108" height="166" rx="12" fill="#FBEED2" stroke="#9A5B00" stroke-width="1"/>
+<text x="50" y="584" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#9A5B00" text-anchor="start">④ 云开发 · 8 个云函数 / 8 个集合</text>
+<rect x="54" y="596" width="142" height="48" rx="10" fill="#FFFFFF" stroke="#9A5B00" stroke-width="1"/>
+<text x="66" y="616" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1F2329" text-anchor="start">aiParse</text>
+<text x="66" y="634" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">文本+图片解析</text>
+<rect x="206" y="596" width="142" height="48" rx="10" fill="#FFFFFF" stroke="#9A5B00" stroke-width="1"/>
+<text x="218" y="616" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1F2329" text-anchor="start">ocrSchedule</text>
+<text x="218" y="634" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">课表截图 OCR</text>
+<rect x="358" y="596" width="142" height="48" rx="10" fill="#FFFFFF" stroke="#9A5B00" stroke-width="1"/>
+<text x="370" y="616" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1F2329" text-anchor="start">deadlineReminder</text>
+<text x="370" y="634" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">每分钟扫描</text>
+<rect x="510" y="596" width="142" height="48" rx="10" fill="#FFFFFF" stroke="#9A5B00" stroke-width="1"/>
+<text x="522" y="616" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1F2329" text-anchor="start">dailySummary</text>
+<text x="522" y="634" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">定时汇总</text>
+<rect x="662" y="596" width="142" height="48" rx="10" fill="#FFFFFF" stroke="#9A5B00" stroke-width="1"/>
+<text x="674" y="616" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1F2329" text-anchor="start">sendNow</text>
+<text x="674" y="634" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">立即推送</text>
+<rect x="814" y="596" width="142" height="48" rx="10" fill="#FFFFFF" stroke="#9A5B00" stroke-width="1"/>
+<text x="826" y="616" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1F2329" text-anchor="start">login</text>
+<text x="826" y="634" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">身份</text>
+<rect x="966" y="596" width="142" height="48" rx="10" fill="#FFFFFF" stroke="#9A5B00" stroke-width="1"/>
+<text x="978" y="616" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1F2329" text-anchor="start">initDB</text>
+<text x="978" y="634" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">建集合</text>
+<text x="54" y="668" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1F2329" text-anchor="start">8 个集合：users / courses / todos / deadlines / ai_quota / notices / feedback / track</text>
+<text x="54" y="690" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#C62828" text-anchor="start">数据隔离完全依赖云开发控制台的「仅创建者可读写」—— 客户端查询不带 _openid 过滤（已知取舍，见验收报告第 1 节）</text>
+<text x="54" y="710" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="400" fill="#636A76" text-anchor="start">订阅消息：subscribeMessage.send 云调用；当前两模板配额为 0（返回 43101 = 额度用尽，属发送成功信号）</text>
+</svg>
