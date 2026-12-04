@@ -1555,14 +1555,14 @@ JS 测试因此从 **174 项增加到 239 项**。
 
 | 项目 | 状态 |
 |---|---|
-| 云开发环境 | `your-cloud-env-id`（用户自己的），`status: NORMAL`，region `ap-shanghai` |
+| 云开发环境 | `your-cloud-env-id`（本项目自己的环境），`status: NORMAL`，region `ap-shanghai` |
 | 云函数 | 7 个全部部署：`aiParse` `dailySummary` `deadlineReminder` `initDB` `login` `ocrSchedule` `sendNow` |
 | 云数据库集合 | `users` `courses` `todos` `deadlines`（4 个，Count 均为 0） |
-| 小程序 AppID | `wx0000000000000000`（用户自己的，在 `project.private.config.json`） |
+| 小程序 AppID | `wx0000000000000000`（本项目自己的 AppID，在 `project.private.config.json`） |
 | 文字一句话添加 | ✅ 真实可用（模拟器实测通过） |
 | 图片识别 | ✅ 真实可用（见 16.4） |
 
-`config.js:17` 已改成用户自己的环境 ID。**原值 `cloud-env-id-example` 是项目作者的**，
+`config.js` 里已改成本项目自己的环境 ID。**原值 `cloud-env-id-example` 属于另一个小程序账号**，
 用它会导致基础库不注入云能力，`wx.cloud` 取不到，AI 解析直接不可用。
 
 ### 16.2 踩到的第一个真坑：云数据库集合不会自动创建
